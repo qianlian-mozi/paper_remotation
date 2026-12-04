@@ -231,7 +231,6 @@ def _send_via_app_bot(
         return False, err
 
     chat_id = config.feishu_chat_id.strip()
-    resolved_name = ""
     if not chat_id:
         chats, list_err = list_feishu_bot_chats(config)
         if list_err:
@@ -245,21 +244,16 @@ def _send_via_app_bot(
             target_name = config.feishu_chat_name.strip().lower()
             matched = [c for c in chats if target_name in c["name"].lower()]
             if not matched:
-                names = ", ".join(f"{c['name']}({c['chat_id']})" for c in chats)
-                msg = f"未找到名称包含「{config.feishu_chat_name}」的飞书群。机器人所在群：{names}"
+                msg = f"未找到名称包含「{config.feishu_chat_name}」的飞书群，请运行 feishu-chats 检查群名。"
                 logger.error(msg)
                 return False, msg
             chat_id = matched[0]["chat_id"]
-            resolved_name = matched[0]["name"]
         else:
             chat_id = chats[0]["chat_id"]
-            resolved_name = chats[0]["name"]
             if len(chats) > 1:
                 logger.info(
-                    "飞书机器人共在 %d 个群中，未指定 FEISHU_CHAT_ID，默认推送至第一个群「%s」(%s)。",
+                    "飞书机器人共在 %d 个群中，未指定 FEISHU_CHAT_ID，默认推送至第一个群。",
                     len(chats),
-                    resolved_name,
-                    chat_id,
                 )
 
     send_url = f"{config.feishu_open_base_url}/open-apis/im/v1/messages?receive_id_type=chat_id"
@@ -283,8 +277,7 @@ def _send_via_app_bot(
             err_msg = f"飞书应用机器人发消息失败 (HTTP {resp.status_code}): {body}"
             logger.error(err_msg)
             return False, err_msg
-        chat_label = f"「{resolved_name}」({chat_id})" if resolved_name else chat_id
-        detail = f"已通过飞书自建应用机器人推送交互卡片至群 {chat_label}（{papers_count} 篇论文）"
+        detail = f"已通过飞书自建应用机器人推送交互卡片（{papers_count} 篇论文）"
         logger.info(detail)
         return True, detail
     except Exception as exc:

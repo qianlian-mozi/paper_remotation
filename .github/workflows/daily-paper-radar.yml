@@ -130,8 +130,8 @@ jobs:
           FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
-          FEISHU_CHAT_ID: ${{ vars.FEISHU_CHAT_ID || '' }}
-          FEISHU_CHAT_NAME: ${{ vars.FEISHU_CHAT_NAME || '' }}
+          FEISHU_CHAT_ID: ${{ secrets.FEISHU_CHAT_ID }}
+          FEISHU_CHAT_NAME: ${{ secrets.FEISHU_CHAT_NAME }}
         run: |
           ARGS=""
           if [ "${{ inputs.force_notify }}" = "true" ]; then
