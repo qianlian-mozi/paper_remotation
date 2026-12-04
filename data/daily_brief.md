@@ -2,41 +2,42 @@
 
 - 领域：3D Animatable Avatar / 虚拟数字人
 - 筛选规则：顶会/顶刊优先 · 100% 校验具备开源代码（含部分开源）
-- 当日扫描：429 篇 → 领域命中 96 篇 → 开源合规 21 篇（顶会/顶刊 8 篇）
+- 当日扫描：430 篇 → 领域命中 96 篇 → 开源合规 21 篇（顶会/顶刊 8 篇）
+- 交互式展示页（支持闲暇探索更多论文）：https://qianlian-mozi.github.io/paper_remotation/
 
 ## 今日精选 Top 2
 
-### 1. EDGAR：基于合成失败样本的高效扩散驱动高斯化身精修
+### 1. EDGAR：基于合成失败样本的高效扩散驱动3D高斯数字人细化
 > 原标题：EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure
-- **发表/状态**：ACM TOG | **发布日期**：2026-11-05 | **综合分**：147.13
+- **发表/状态**：ACM TOG | **发布日期**：2026-11-05 | **综合分**：148.38
 - **作者**：Kwan Yun, Minhyeok Bang, Colette Suhjung Koo, Junyong Noh
-- **开源代码**：https://github.com/kwanyun/edgar-code (★ 37)（检测到开源代码仓库（HF 关联））
+- **开源代码**：https://github.com/kwanyun/edgar-code (★ 37)（已验证开源代码仓库（HF 关联 · Python））
 - **论文链接**：https://arxiv.org/abs/2611.07909 | **项目主页**：https://kwanyun.github.io/edgar/
-- **核心摘要**：单目视频或图像重建的高斯头部化身常因几何与纹理约束不足，出现模糊、拉伸与时序抖动。EDGAR 构建 EDGAR-SET，包含真实与合成退化渲染、真值和参考图的三元组；它用自监督 Sapiens 提取身份特征，注入单步扩散主干，并通过 MoE 处理多种退化类型和程度，实现身份保真的高效去伪影。精修后的多视图渲染作为伪目标，反向优化单一底层高斯化身，因此推理时无需逐帧运行 EDGAR。
-  - 构建 EDGAR-SET 混合三元组数据集，以合成退化渲染配对真值与参考图，模拟真实高斯化身失败案例
-  - 将 Sapiens 自监督身份特征注入一步扩散主干，并用 MoE 分支适配多种退化类型与严重程度，兼顾效率与身份保真
-  - 精修多视图渲染作伪目标反优化单个高斯化身，在三类重建方法与三种设置下感知和重建指标均提升，极端偏航与张口表情稳健
-- **推荐理由**：ACM TOG 顶刊成果且代码开源，把扩散先验与 3DGS 化身重建形成闭环，直接提升数字人渲染鲁棒性与时序稳定性，值得精读复现。
+- **核心摘要**：针对单目视频/图像重建的3D高斯头部Avatar几何纹理欠约束，易出现模糊、拉伸与时序不稳定伪影，提出EDGAR扩散细化框架。构建真实-合成配对三元组EDGAR-SET模拟退化，将Sapiens身份特征注入单步扩散主干，并用MoE处理多样退化；细化多视图渲染作为伪目标回优化单一高斯Avatar，免逐帧推理。在三种重建方法、三种设置下提升感知/重建指标，并增强跨视角一致性与极端表情鲁棒性。
+  - 构建真实-合成配对三元组数据集EDGAR-SET，显式模拟高斯Avatar典型失败伪影
+  - Sapiens身份特征注入单步扩散主干，结合MoE应对多样退化并保持高效推理
+  - 多视图细化结果作伪目标回优化单一高斯Avatar，跨方法/设置提升一致性与鲁棒性
+- **推荐理由**：ACM TOG顶刊成果，直击3D高斯头部Avatar伪影细化与身份保持难题，开源完整且复现价值高。
 
-### 2. AURA：基于滚动KV缓存的音频驱动流式说话头Avatar生成
-> 原标题：AURA: AUdio-dRiven streaming Avatar
-- **发表/状态**：BMVC 2026 | **发布日期**：2026-11-19 | **综合分**：136.51
-- **作者**：Nathaniel Cohen, Nicolas Dufour, Amélie Royer, Alasdair Newson, Patrick Pérez
-- **开源代码**：https://github.com/kyutai-labs/aura (★ 72)（检测到开源代码仓库（HF 关联））
-- **论文链接**：https://arxiv.org/abs/2611.26540 | **项目主页**：https://kyutai.org/aura
-- **核心摘要**：现有音频驱动视频扩散模型需对多秒视频块做数十步去噪，难以满足语音助手与虚拟人所需的低延迟在线因果生成。AURA 采用分块生成与滚动 KV 缓存，仅需当前块的音频即可开播，无需双向模型的多秒前瞻；通过两阶段蒸馏（先用滑动窗口因果掩码对齐教师轨迹，再以带反向模拟的 DMD 收窄质量差距）。1.3B 版本单卡实时输出 576p（20.7fps），5B 版本 720p 达 9.7fps，分别比教师快 23 倍与 17 倍。
-  - 以分块自回归+滚动KV缓存实现因果流式扩散，去除多秒音频前瞻依赖
-  - 两阶段蒸馏：因果学生轨迹对齐 + 反向模拟DMD，压缩去噪步数并补齐画质
-  - 1.3B 单卡 576p 实时 20.7fps，5B 720p 匹配 TalkVerse 教师且快 17 倍
-- **推荐理由**：BMVC 2026 音频驱动流式数字人工作，因果分块扩散+蒸馏方案直击实时虚拟人痛点且全量开源，值得精读复现。
+### 2. InstantHand：面向单图可驱动手部 Avatar 重建的前馈 3D 高斯泼溅方法
+> 原标题：InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image
+- **发表/状态**：NeurIPS 2026 | **发布日期**：2026-11-05 | **综合分**：137.62
+- **作者**：Chanho Kim, Muhammad Salman Ali, Kyeonghwan Gwak, Muhammad Shaheryar, Incheol Park, Jeongwan On et al.
+- **开源代码**：https://github.com/coolho1129/InstantHand (★ 14)（已验证开源代码仓库（HF 关联 · Python））
+- **论文链接**：https://arxiv.org/abs/2611.08330 | **项目主页**：https://coolho1129.github.io/InstantHand-page/
+- **核心摘要**：手部 Avatar 重建通常依赖多视角采集或逐受试者优化，难以规模化。本文提出 InstantHand，仅用单张图像与现成的 MANO、相机和掩码估计，前馈式构建可动画的 3DGS 手部 Avatar，无需测试时优化。针对图像平均损失对 alpha 泄漏监督不足、细手指轮廓增粗的问题，提出 Soft Alpha Band 正则，将监督聚焦于轮廓边界；并提出可靠性门控外观迁移，按各高斯的渲染贡献迁移源颜色以保留观测外观，同时以全局身份先验补全未观测区域。方法 2.84 秒构建 Avatar、161 FPS 渲染，在 InterHand2.6M 上匹配逐受试者优化基线，HanCo 零样本评测亦具竞争力。
+  - 以单图前馈方式直接回归 3D 高斯手部 Avatar，无需测试时优化与多视角采集，摆脱逐受试者拟合。
+  - Soft Alpha Band 正则将监督集中于剪影边界，抑制 alpha 泄漏造成的细手指轮廓增粗与几何膨胀。
+  - 可靠性门控外观迁移按渲染贡献保留观测颜色并先验补全遮挡区，2.84 秒构建、161 FPS 渲染。
+- **推荐理由**：NeurIPS 2026 单图前馈可动画手部 3DGS Avatar 工作，兼具边界正则与外观迁移创新、实时渲染速度且已开源，是数字人手部重建方向高价值精读与复现对象。
 
 ## 今日开源候补精选池（共 19 篇，前 8 篇速览）
 
-1. **[ECCV 2026]** DSAR：面向照片级真实可驱动数字人的时序衣物动态双流自回归建模 — [代码](https://github.com/DSAR-0810/DSAR) ★1 | [原文](https://arxiv.org/abs/2608.10500)
-2. **[NeurIPS 2026]** InstantHand：单图像可动画手部Avatar的前馈3D高斯泼溅重建 — [代码](https://github.com/coolho1129/InstantHand) | [原文](https://arxiv.org/abs/2611.08330)
+1. **[BMVC 2026]** AURA：音频驱动的实时流式说话人 Avatar 生成 — [代码](https://github.com/kyutai-labs/aura) ★72 | [原文](https://arxiv.org/abs/2611.26540)
+2. **[ECCV 2026]** DSAR：面向真实感可驱动数字人的时序布料动力学双流自回归建模 — [代码](https://github.com/DSAR-0810/DSAR) ★1 | [原文](https://arxiv.org/abs/2608.10500)
 3. **[SIGGRAPH Asia 2026]** TailorRig：面向服装感知绑定的可控结构化辅助骨架生成 — [代码](https://github.com/Tencent/TailorRig) | [原文](https://arxiv.org/abs/2611.02902)
 4. **[ECCV 2026]** DiGS-Avatar: Single-Image Animatable 3D Human Reconstruction via UV-Space Diffusion — [代码](https://github.com/KLMAV-CUC/DiGS-Avatar) | [原文](https://arxiv.org/abs/2608.20759)
-5. **[arXiv]** GauBlend：单步扩散驱动的动态高斯混合基单样本可动画头部 Avatar — [代码](https://github.com/ShaelynZ/gaublend) | [原文](https://arxiv.org/abs/2611.38753)
-6. **[arXiv]** OrdiHand-GS：面向数字手语者的序数引导跟踪与手部精细化高斯 Avatar — [代码](https://github.com/mmxMichelle/OrdiHand-GS) | [原文](https://arxiv.org/abs/2611.33465)
+5. **[arXiv]** GauBlend：基于单步扩散的动态高斯混合基元单样本可驱动头部 Avatar — [代码](https://github.com/ShaelynZ/gaublend) ★2 | [原文](https://arxiv.org/abs/2611.38753)
+6. **[arXiv]** OrdiHand-GS：序数关系引导跟踪与手部精修高斯数字人手语化身 — [代码](https://github.com/mmxMichelle/OrdiHand-GS) ★4 | [原文](https://arxiv.org/abs/2611.33465)
 7. **[Pacific Graphics 2026]** MGAvatar: Mesh-Bound Gaussians for Head Avatar Geometry and Appearance Modeling — [代码](https://github.com/bnbucv/MGAvatar) | [原文](https://arxiv.org/abs/2609.12850)
-8. **[arXiv]** FlashMotion：超快速长时3D人体运动生成 — [代码](https://github.com/Sun-Happy-YKX/FlashMotion-release) | [原文](https://arxiv.org/abs/2611.13626)
+8. **[arXiv]** FlashMotion：超高速长时程三维人体运动生成 — [代码](https://github.com/Sun-Happy-YKX/FlashMotion-release) | [原文](https://arxiv.org/abs/2611.13626)

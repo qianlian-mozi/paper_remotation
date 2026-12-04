@@ -1,16 +1,16 @@
 [
   {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T16:39:18+08:00",
+    "generated_at": "2026-12-04T17:05:09+08:00",
     "picks_count": 2,
     "pool_count": 21,
     "top_venues": [
       "ACM TOG",
-      "BMVC 2026"
+      "NeurIPS 2026"
     ],
     "top_titles": [
-      "EDGAR：基于合成失败样本的高效扩散驱动高斯化身精修",
-      "AURA：基于滚动KV缓存的音频驱动流式说话头Avatar生成"
+      "EDGAR：基于合成失败样本的高效扩散驱动3D高斯数字人细化",
+      "InstantHand：面向单图可驱动手部 Avatar 重建的前馈 3D 高斯泼溅方法"
     ],
     "file": "archive/2026-12-04.json"
   }
