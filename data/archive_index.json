@@ -1,16 +1,16 @@
 [
   {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T17:05:09+08:00",
+    "generated_at": "2026-12-04T17:28:40+08:00",
     "picks_count": 2,
     "pool_count": 21,
     "top_venues": [
-      "ACM TOG",
-      "NeurIPS 2026"
+      "BMVC 2026",
+      "ECCV 2026"
     ],
     "top_titles": [
-      "EDGAR：基于合成失败样本的高效扩散驱动3D高斯数字人细化",
-      "InstantHand：面向单图可驱动手部 Avatar 重建的前馈 3D 高斯泼溅方法"
+      "AURA：面向虚拟数字人的音频驱动低延迟流式视频生成",
+      "DSAR：面向逼真可驱动数字人的时序布料动态双流自回归建模"
     ],
     "file": "archive/2026-12-04.json"
   }
