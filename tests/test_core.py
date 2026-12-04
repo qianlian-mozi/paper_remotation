@@ -138,6 +138,18 @@ class CorePipelineTests(unittest.TestCase):
         self.assertFalse(ok_fs)
         self.assertIn("FEISHU_WEBHOOK_URL", msg_fs)
 
+        # App Bot dry-run mode (e.g. reusing existing OpenClaw Feishu app bot)
+        appbot_cfg = AppConfig(
+            topics=self.cfg.topics,
+            enable_feishu_notify=True,
+            feishu_app_id="cli_mock_app",
+            feishu_app_secret="sec_mock",
+            feishu_chat_name="论文",
+        )
+        ok_app, msg_app = send_feishu_notification(appbot_cfg, [p], "2026-12-04", dry_run=True)
+        self.assertTrue(ok_app)
+        self.assertIn("AppBot", msg_app)
+
         # Dispatcher idempotency & channel fault isolation
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

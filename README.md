@@ -162,12 +162,18 @@ python -m backend.cli run
 | `EMAIL_FROM` | 发件人地址（可留空，默认同 `SMTP_USER`） | `your_name@qq.com` |
 | `EMAIL_TO` | 收件人邮箱（多个用英文逗号 `,` 分隔） | `me@example.com,teammate@example.com` |
 
-### 2. 飞书群机器人推送（Webhook 交互卡片）
+### 2. 飞书推送配置（支持两种模式，二选一即可）
 
-1. 在飞书群聊右上角点击 **设置 → 群机器人 → 添加机器人 → 自定义机器人**。
-2. 创建后复制 **Webhook 地址**，填入 `FEISHU_WEBHOOK_URL`。
-3. （推荐）在机器人安全设置中勾选 **「签名校验」**，将生成的密钥填入 `FEISHU_WEBHOOK_SECRET`（未勾选则留空）。
-4. 将 `ENABLE_FEISHU_NOTIFY` 设为 `true`。
+- **方式 A：飞书群自定义机器人 Webhook（推荐新开机器人）**
+  1. 在飞书群聊右上角点击 **设置 → 群机器人 → 添加机器人 → 自定义机器人**。
+  2. 复制 **Webhook 地址** 填入 `FEISHU_WEBHOOK_URL`；若勾选了「签名校验」，将密钥填入 `FEISHU_WEBHOOK_SECRET`。
+  3. 将 `ENABLE_FEISHU_NOTIFY` 设为 `true`。
+- **方式 B：复用已有的飞书自建应用机器人（例如此前给 OpenClaw 配置的机器人）**
+  1. 将该机器人拉入目标飞书群聊。
+  2. 在 [飞书开放平台](https://open.feishu.cn/app) 打开对应应用 → **凭证与基础信息**，复制 `App ID` 与 `App Secret` 分别填入 `.env` 的 `FEISHU_APP_ID` 与 `FEISHU_APP_SECRET`。
+  3. 确保该应用已开启群发消息权限（`im:message`、`im:message:send_as_bot`、`im:chat:readonly`——原 OpenClaw 机器人通常已具备）。
+  4. 可运行 `python -m backend.cli feishu-chats` 自动查看该机器人所在群列表及 `chat_id`；留空 `FEISHU_CHAT_ID` 时会自动发送到机器人所在的第一个群，也可填 `FEISHU_CHAT_ID` 或 `FEISHU_CHAT_NAME` 精确指定目标群。
+  5. 将 `ENABLE_FEISHU_NOTIFY` 设为 `true`。
 
 ### 3. ChatGPT Dot 每日主动推送联动
 

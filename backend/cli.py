@@ -9,6 +9,7 @@ from pathlib import Path
 from backend.config import load_config
 from backend.local_server import start_local_server
 from backend.notifier.dispatcher import dispatch_notifications
+from backend.notifier.feishu_notifier import list_feishu_bot_chats
 from backend.pipeline import run_fetch_pipeline
 from backend.storage import load_latest_dataset
 
@@ -84,6 +85,21 @@ def _cmd_serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_feishu_chats(args: argparse.Namespace) -> int:
+    config = load_config(Path(args.env) if args.env else None)
+    chats, err = list_feishu_bot_chats(config)
+    if err:
+        print(f"[ERROR] {err}")
+        return 1
+    if not chats:
+        print("该飞书应用机器人当前未加入任何群聊。")
+        return 0
+    print(f"=== 飞书机器人已加入的群聊（共 {len(chats)} 个）===")
+    for idx, c in enumerate(chats, start=1):
+        print(f"  [{idx}] {c['name']}  |  chat_id: {c['chat_id']}")
+    return 0
+
+
 def _cmd_validate(args: argparse.Namespace) -> int:
     config = load_config(Path(args.env) if args.env else None)
     print("=== AvatarPulse 配置与数据自检 ===")
@@ -142,6 +158,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_val = sub.add_parser("validate", help="检查配置与本地数据状态")
     p_val.set_defaults(func=_cmd_validate)
+
+    p_fchats = sub.add_parser("feishu-chats", help="列出飞书自建应用机器人已加入的群聊及 chat_id")
+    p_fchats.set_defaults(func=_cmd_feishu_chats)
 
     return parser
 

@@ -159,16 +159,152 @@ def build_feishu_card_payload(
     return payload
 
 
+def _get_tenant_access_token(config: AppConfig) -> Tuple[str, str]:
+    """Fetch Feishu self-built app tenant_access_token. Returns (token, error_msg)."""
+    url = f"{config.feishu_open_base_url}/open-apis/auth/v3/tenant_access_token/internal"
+    try:
+        resp = get_http_session().post(
+            url,
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            json={"app_id": config.feishu_app_id, "app_secret": config.feishu_app_secret},
+            timeout=15,
+        )
+        body = resp.json() if resp.text else {}
+        if resp.status_code != 200 or body.get("code") != 0:
+            return "", f"获取飞书 tenant_access_token 失败 (HTTP {resp.status_code}): {body}"
+        token = str(body.get("tenant_access_token") or "").strip()
+        if not token:
+            return "", f"飞书接口未返回 tenant_access_token: {body}"
+        return token, ""
+    except Exception as exc:
+        return "", f"请求飞书 tenant_access_token 异常: {exc}"
+
+
+def list_feishu_bot_chats(config: AppConfig) -> Tuple[List[Dict[str, str]], str]:
+    """List group chats that the Feishu self-built app bot has joined."""
+    if not config.feishu_app_id or not config.feishu_app_secret:
+        return [], "缺少 FEISHU_APP_ID 或 FEISHU_APP_SECRET"
+    token, err = _get_tenant_access_token(config)
+    if err:
+        return [], err
+
+    url = f"{config.feishu_open_base_url}/open-apis/im/v1/chats?page_size=50"
+    try:
+        resp = get_http_session().get(
+            url,
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=15,
+        )
+        body = resp.json() if resp.text else {}
+        if resp.status_code != 200 or body.get("code") != 0:
+            return [], f"查询飞书群列表失败 (HTTP {resp.status_code}): {body}"
+        items = (body.get("data") or {}).get("items") or []
+        chats: List[Dict[str, str]] = []
+        for item in items:
+            chats.append(
+                {
+                    "chat_id": str(item.get("chat_id") or ""),
+                    "name": str(item.get("name") or "(未命名群)"),
+                    "description": str(item.get("description") or ""),
+                }
+            )
+        return chats, ""
+    except Exception as exc:
+        return [], f"查询飞书群列表异常: {exc}"
+
+
+def _send_via_app_bot(
+    config: AppConfig,
+    card_obj: Dict[str, Any],
+    papers_count: int,
+    dry_run: bool = False,
+) -> Tuple[bool, str]:
+    """Send interactive card to a group chat using Feishu Self-Built App Bot (App ID + App Secret)."""
+    if dry_run:
+        target = config.feishu_chat_id or config.feishu_chat_name or "auto-discover"
+        logger.info("[DRY-RUN][Feishu AppBot] Target chat: %s (%d papers)", target, papers_count)
+        return True, f"dry-run ok via AppBot (target={target}, {papers_count} papers)"
+
+    token, err = _get_tenant_access_token(config)
+    if err:
+        logger.error(err)
+        return False, err
+
+    chat_id = config.feishu_chat_id.strip()
+    resolved_name = ""
+    if not chat_id:
+        chats, list_err = list_feishu_bot_chats(config)
+        if list_err:
+            logger.error(list_err)
+            return False, list_err
+        if not chats:
+            msg = "飞书应用机器人当前未加入任何群聊，请先将机器人拉入目标群或显式配置 FEISHU_CHAT_ID。"
+            logger.error(msg)
+            return False, msg
+        if config.feishu_chat_name:
+            target_name = config.feishu_chat_name.strip().lower()
+            matched = [c for c in chats if target_name in c["name"].lower()]
+            if not matched:
+                names = ", ".join(f"{c['name']}({c['chat_id']})" for c in chats)
+                msg = f"未找到名称包含「{config.feishu_chat_name}」的飞书群。机器人所在群：{names}"
+                logger.error(msg)
+                return False, msg
+            chat_id = matched[0]["chat_id"]
+            resolved_name = matched[0]["name"]
+        else:
+            chat_id = chats[0]["chat_id"]
+            resolved_name = chats[0]["name"]
+            if len(chats) > 1:
+                logger.info(
+                    "飞书机器人共在 %d 个群中，未指定 FEISHU_CHAT_ID，默认推送至第一个群「%s」(%s)。",
+                    len(chats),
+                    resolved_name,
+                    chat_id,
+                )
+
+    send_url = f"{config.feishu_open_base_url}/open-apis/im/v1/messages?receive_id_type=chat_id"
+    req_body = {
+        "receive_id": chat_id,
+        "msg_type": "interactive",
+        "content": json.dumps(card_obj, ensure_ascii=False),
+    }
+    try:
+        resp = get_http_session().post(
+            send_url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json; charset=utf-8",
+            },
+            json=req_body,
+            timeout=20,
+        )
+        body = resp.json() if resp.text else {}
+        if resp.status_code != 200 or body.get("code") != 0:
+            err_msg = f"飞书应用机器人发消息失败 (HTTP {resp.status_code}): {body}"
+            logger.error(err_msg)
+            return False, err_msg
+        chat_label = f"「{resolved_name}」({chat_id})" if resolved_name else chat_id
+        detail = f"已通过飞书自建应用机器人推送交互卡片至群 {chat_label}（{papers_count} 篇论文）"
+        logger.info(detail)
+        return True, detail
+    except Exception as exc:
+        err_msg = f"飞书应用机器人发消息异常: {exc}"
+        logger.error(err_msg)
+        return False, err_msg
+
+
 def send_feishu_notification(
     config: AppConfig,
     papers: List[Paper],
     date_str: str,
     dry_run: bool = False,
 ) -> Tuple[bool, str]:
-    """Send Feishu Webhook interactive card. Returns (success, detail_message)."""
+    """Send Feishu interactive card via Custom Webhook OR Self-Built App Bot."""
     webhook_url = config.feishu_webhook_url.strip()
-    if not webhook_url:
-        msg = "飞书推送配置缺失必填项: FEISHU_WEBHOOK_URL"
+    has_app_bot = bool(config.feishu_app_id and config.feishu_app_secret)
+
+    if not webhook_url and not has_app_bot:
+        msg = "飞书推送配置缺失：请配置 FEISHU_WEBHOOK_URL（群自定义机器人）或 FEISHU_APP_ID + FEISHU_APP_SECRET（飞书自建应用机器人）"
         logger.error(msg)
         return False, msg
 
@@ -178,6 +314,10 @@ def send_feishu_notification(
         site_url=config.site_url,
         secret=config.feishu_webhook_secret,
     )
+
+    # Prefer Self-Built App Bot when App ID + App Secret are configured and Webhook URL is empty
+    if has_app_bot and not webhook_url:
+        return _send_via_app_bot(config, payload["card"], len(papers), dry_run=dry_run)
 
     if dry_run:
         logger.info(

@@ -70,10 +70,15 @@ class AppConfig:
     email_from: str = ""
     email_to: List[str] = field(default_factory=list)
 
-    # Feishu notification settings
+    # Feishu notification settings (supports BOTH Custom Webhook AND Self-Built App Bot)
     enable_feishu_notify: bool = False
     feishu_webhook_url: str = ""
     feishu_webhook_secret: str = ""
+    feishu_app_id: str = ""
+    feishu_app_secret: str = ""
+    feishu_chat_id: str = ""
+    feishu_chat_name: str = ""
+    feishu_open_base_url: str = "https://open.feishu.cn"
 
     # Local server settings
     local_server_host: str = "127.0.0.1"
@@ -136,6 +141,13 @@ def load_config(env_file: Path | None = None) -> AppConfig:
         enable_feishu_notify=_parse_bool(os.getenv("ENABLE_FEISHU_NOTIFY"), False),
         feishu_webhook_url=os.getenv("FEISHU_WEBHOOK_URL", "").strip(),
         feishu_webhook_secret=os.getenv("FEISHU_WEBHOOK_SECRET", "").strip(),
+        feishu_app_id=os.getenv("FEISHU_APP_ID", "").strip(),
+        feishu_app_secret=os.getenv("FEISHU_APP_SECRET", "").strip(),
+        feishu_chat_id=os.getenv("FEISHU_CHAT_ID", "").strip(),
+        feishu_chat_name=os.getenv("FEISHU_CHAT_NAME", "").strip(),
+        feishu_open_base_url=(
+            os.getenv("FEISHU_OPEN_BASE_URL", "https://open.feishu.cn").strip() or "https://open.feishu.cn"
+        ).rstrip("/"),
         local_server_host=os.getenv("LOCAL_SERVER_HOST", "127.0.0.1").strip() or "127.0.0.1",
         local_server_port=_parse_int(os.getenv("LOCAL_SERVER_PORT"), 8080),
         topics=topics_data,
