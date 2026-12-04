@@ -1,0 +1,151 @@
+name: Daily 3D Avatar Paper Radar
+
+on:
+  schedule:
+    # 每日北京时间 09:00 执行（UTC+8 对应 UTC 01:00）
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_notify:
+        description: '仅更新页面与数据，跳过邮件/飞书推送'
+        type: boolean
+        default: false
+      force_notify:
+        description: '忽略去重历史强制重推（调试用）'
+        type: boolean
+        default: false
+      dry_run_notify:
+        description: '推送演练模式（仅校验渲染，不真正外发）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-and-daily-radar
+  cancel-in-progress: false
+
+jobs:
+  daily-pipeline:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch, verify open-source & rank 3D Avatar papers
+        id: fetch
+        env:
+          APP_TIMEZONE: ${{ vars.APP_TIMEZONE || 'Asia/Shanghai' }}
+          DAILY_PUSH_LIMIT: ${{ vars.DAILY_PUSH_LIMIT || '2' }}
+          DAILY_WEB_POOL_LIMIT: ${{ vars.DAILY_WEB_POOL_LIMIT || '24' }}
+          FETCH_LOOKBACK_DAYS: ${{ vars.FETCH_LOOKBACK_DAYS || '7' }}
+          REQUIRE_OPEN_SOURCE: ${{ vars.REQUIRE_OPEN_SOURCE || 'true' }}
+          PROBE_PROJECT_PAGES: ${{ vars.PROBE_PROJECT_PAGES || 'true' }}
+          SITE_URL: ${{ vars.SITE_URL || '' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL || '' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+          LLM_SESSION_ID: ${{ vars.LLM_SESSION_ID || '' }}
+          LLM_MAX_PAPERS: ${{ vars.LLM_MAX_PAPERS || '8' }}
+        run: python -m backend.cli fetch
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build Vite static site
+        working-directory: web
+        env:
+          VITE_BASE_PATH: './'
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+          npm run build
+
+      # Private 仓库在 GitHub Free 计划下不支持 Pages，设置 continue-on-error 确保
+      # 即使未开启 Pages，每日抓取、LLM 中文精读、飞书/邮件推送与仓库数据更新仍正常执行。
+      - name: Configure GitHub Pages
+        id: pages_cfg
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: ${{ steps.pages_cfg.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: ${{ steps.pages_cfg.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Send daily Email / Feishu notifications
+        if: ${{ inputs.skip_notify != true }}
+        env:
+          APP_TIMEZONE: ${{ vars.APP_TIMEZONE || 'Asia/Shanghai' }}
+          DAILY_PUSH_LIMIT: ${{ vars.DAILY_PUSH_LIMIT || '2' }}
+          SITE_URL: ${{ vars.SITE_URL || steps.deployment.outputs.page_url }}
+          ENABLE_EMAIL_NOTIFY: ${{ vars.ENABLE_EMAIL_NOTIFY || 'false' }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || '' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+          SMTP_USE_SSL: ${{ vars.SMTP_USE_SSL || 'true' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM || secrets.SMTP_USER }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          ENABLE_FEISHU_NOTIFY: ${{ vars.ENABLE_FEISHU_NOTIFY || 'false' }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.force_notify }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          if [ "${{ inputs.dry_run_notify }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python -m backend.cli notify $ARGS
+
+      - name: Persist daily archive & push history back to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ web/public/data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): update daily 3D Avatar papers & push log [skip ci]"
+            git push
+          fi

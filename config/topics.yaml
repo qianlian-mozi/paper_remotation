@@ -1,0 +1,238 @@
+# ==============================================================================
+# 3D Animatable Avatar / 虚拟数字人领域 抓取、顶会识别与开源筛选规则
+# ==============================================================================
+
+site:
+  title: "AvatarPulse · 3D 数字人每日开源顶会论文"
+  subtitle: "专注 3D Animatable Avatar / 虚拟数字人 · 顶会顶刊优先 · 严选可复现开源代码"
+  domain_label: "3D Animatable Avatar & Digital Human"
+
+sources:
+  arxiv:
+    enabled: true
+    # 核心学科分类：计算机视觉 (cs.CV)、计算机图形学 (cs.GR)、多媒体 (cs.MM)、机器学习/AI
+    categories:
+      - "cs.CV"
+      - "cs.GR"
+    max_results_per_query: 35
+    # 针对 3D Animatable Avatar 拆分的精准 arXiv 检索式（避免单一过长 query 被截断）
+    queries:
+      - '("animatable avatar" OR "human avatar" OR "3D avatar" OR "gaussian avatar" OR "clothed human")'
+      - '("head avatar" OR "talking head" OR "facial avatar" OR "3D head" OR "portrait animation")'
+      - '("digital human" OR "virtual human" OR "relightable avatar" OR "drivable avatar" OR "4D human")'
+      - '("SMPL" OR "SMPL-X" OR "FLAME") AND ("avatar" OR "animatable" OR "gaussian" OR "human reconstruction")'
+      - '("garment" OR "auto-rigging" OR "skinning" OR "motion retargeting" OR "hand avatar") AND ("3D" OR "avatar" OR "human")'
+  huggingface:
+    enabled: true
+    # 拉取最近 N 天的 Hugging Face Daily Papers（兼顾周末与高热社区开源论文）
+    recent_days: 5
+    limit_per_day: 60
+
+filtering:
+  # 严格过滤：必须检测到可用开源代码仓库（含部分开源/推理代码/训练代码）
+  require_open_source: true
+  # 仅出现 "code will be released" 但无任何可访问仓库链接时，是否排除（true=排除，保证真开源）
+  exclude_coming_soon_only: true
+  # 最少领域相关度基础分，用于剔除 HF Daily Papers 中无关的纯 NLP/通用论文
+  min_domain_score: 22.0
+  # 当近 FETCH_LOOKBACK_DAYS 天内满足条件的高质量开源论文不足时，自动放宽回溯天数（天）
+  fallback_lookback_days:
+    - 14
+    - 30
+    - 60
+    - 120
+
+# 领域关键词词典与加权（用于精准匹配 3D Animatable Avatar 并自动生成前端筛选子标签）
+domain_keywords:
+  core_phrases: # 高权重核心短语（每命中 1 个大幅加分）
+    weight: 18.0
+    terms:
+      - "animatable avatar"
+      - "animatable human"
+      - "animatable 3d"
+      - "3d avatar"
+      - "3d human avatar"
+      - "human avatar"
+      - "head avatar"
+      - "gaussian avatar"
+      - "gaussian avatars"
+      - "drivable avatar"
+      - "relightable avatar"
+      - "clothed human avatar"
+      - "digital human"
+      - "virtual human"
+      - "talking head"
+      - "talking avatar"
+      - "expressive avatar"
+      - "full-body avatar"
+      - "hand avatar"
+      - "4d avatar"
+      - "4d human"
+      - "avatar reconstruction"
+      - "avatar generation"
+      - "avatar animation"
+      - "text-to-avatar"
+      - "image-to-avatar"
+      - "video-to-avatar"
+  strong_terms: # 中高权重领域技术词
+    weight: 9.0
+    terms:
+      - "animatable"
+      - "smpl-x"
+      - "smplx"
+      - "smpl"
+      - "flame"
+      - "3d human"
+      - "clothed human"
+      - "human reconstruction"
+      - "facial animation"
+      - "portrait animation"
+      - "audio-driven"
+      - "pose-driven"
+      - "motion retargeting"
+      - "auto-rigging"
+      - "rigging"
+      - "skinning"
+      - "lbs"
+      - "blendshape"
+      - "garment simulation"
+      - "cloth simulation"
+      - "dynamic human"
+      - "volumetric human"
+      - "monocular human"
+      - "relightable human"
+      - "human rendering"
+      - "neural human"
+      - "3d head"
+      - "talking face"
+      - "head reconstruction"
+      - "avatar"
+  support_terms: # 辅助技术栈词（与 core/strong 组合时提供加分，单独命中不足以过阈值）
+    weight: 3.5
+    terms:
+      - "3d gaussian splatting"
+      - "gaussian splatting"
+      - "3dgs"
+      - "2dgs"
+      - "nerf"
+      - "neural radiance"
+      - "mesh"
+      - "relighting"
+      - "articulated"
+      - "deformable"
+      - "novel view synthesis"
+      - "diffusion"
+      - "human motion"
+      - "body pose"
+      - "expression"
+      - "gaze"
+      - "lip sync"
+      - "uv map"
+      - "sdf"
+      - "normal map"
+
+# 自动细分标签（用于前端筛选与卡片展示）
+subtopics:
+  "全身可驱动 Avatar":
+    - "full-body"
+    - "human avatar"
+    - "animatable human"
+    - "clothed human"
+    - "smpl"
+    - "smpl-x"
+    - "smplx"
+    - "3d human"
+    - "4d human"
+    - "drivable avatar"
+  "头部与 Talking Head":
+    - "head avatar"
+    - "talking head"
+    - "talking face"
+    - "talking avatar"
+    - "facial animation"
+    - "portrait animation"
+    - "flame"
+    - "3d head"
+    - "audio-driven"
+    - "lip sync"
+    - "gaze"
+    - "blendshape"
+  "3DGS / 渲染与重光照":
+    - "gaussian splatting"
+    - "3dgs"
+    - "2dgs"
+    - "gaussian avatar"
+    - "relightable"
+    - "relighting"
+    - "nerf"
+    - "neural radiance"
+    - "volumetric"
+  "绑定 / 服装与动作驱动":
+    - "rigging"
+    - "auto-rigging"
+    - "skinning"
+    - "garment"
+    - "cloth"
+    - "motion retargeting"
+    - "pose-driven"
+    - "hand avatar"
+    - "articulated"
+  "生成式数字人":
+    - "avatar generation"
+    - "text-to-avatar"
+    - "image-to-avatar"
+    - "video-to-avatar"
+    - "digital human"
+    - "virtual human"
+    - "diffusion"
+
+# 顶会与顶刊分级权重（越靠前权重越高，覆盖图形学/视觉/AI 顶会与顶级期刊）
+venues:
+  tier1_score: 36.0
+  tier1:
+    - name: "SIGGRAPH"
+      patterns: ["\\bsiggraph\\b(?!\\s*asia)"]
+    - name: "SIGGRAPH Asia"
+      patterns: ["\\bsiggraph\\s*asia\\b", "\\bsa\\s*20\\d{2}\\b"]
+    - name: "ACM TOG"
+      patterns: ["\\bacm\\s+transactions\\s+on\\s+graphics\\b", "\\bacm\\s+tog\\b", "\\btog\\s*20\\d{2}\\b", "\\btrans\\.?\\s*graph\\.?\\b"]
+    - name: "CVPR"
+      patterns: ["\\bcvpr\\b"]
+    - name: "ICCV"
+      patterns: ["\\biccv\\b"]
+    - name: "ECCV"
+      patterns: ["\\beccv\\b"]
+    - name: "IEEE TPAMI"
+      patterns: ["\\btpami\\b", "\\bpami\\b", "\\btransactions\\s+on\\s+pattern\\s+analysis\\b"]
+    - name: "NeurIPS"
+      patterns: ["\\bneurips\\b", "\\bnips\\b"]
+    - name: "ICLR"
+      patterns: ["\\biclr\\b"]
+    - name: "ICML"
+      patterns: ["\\bicml\\b"]
+  tier2_score: 24.0
+  tier2:
+    - name: "IEEE TVCG"
+      patterns: ["\\btvcg\\b", "\\btransactions\\s+on\\s+visualization\\s+and\\s+computer\\s+graphics\\b"]
+    - name: "Eurographics"
+      patterns: ["\\beurographics\\b", "\\bcomputer\\s+graphics\\s+forum\\b", "\\bcgf\\b"]
+    - name: "3DV"
+      patterns: ["\\b3dv\\b"]
+    - name: "ACM MM"
+      patterns: ["\\bacm\\s*mm\\b", "\\bacm\\s+multimedia\\b"]
+    - name: "AAAI"
+      patterns: ["\\baaai\\b"]
+    - name: "IJCAI"
+      patterns: ["\\bijcai\\b"]
+    - name: "IEEE TIP"
+      patterns: ["\\bieee\\s+tip\\b", "\\btransactions\\s+on\\s+image\\s+processing\\b"]
+    - name: "IJCV"
+      patterns: ["\\bijcv\\b", "\\binternational\\s+journal\\s+of\\s+computer\\s+vision\\b"]
+    - name: "WACV"
+      patterns: ["\\bwacv\\b"]
+    - name: "BMVC"
+      patterns: ["\\bbmvc\\b"]
+    - name: "Pacific Graphics"
+      patterns: ["\\bpacific\\s+graphics\\b"]
+    - name: "SCA"
+      patterns: ["\\bsymposium\\s+on\\s+computer\\s+animation\\b"]

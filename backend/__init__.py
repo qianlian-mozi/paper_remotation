@@ -1,0 +1,1 @@
+"""AvatarPulse backend package."""
