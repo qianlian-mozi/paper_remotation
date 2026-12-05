@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-05",
+    "generated_at": "2026-12-05T16:56:57+08:00",
+    "picks_count": 2,
+    "pool_count": 21,
+    "top_venues": [
+      "BMVC 2026",
+      "ECCV 2026"
+    ],
+    "top_titles": [
+      "AURA：面向实时虚拟数字人的音频驱动流式说话头 Avatar 生成",
+      "DSAR：面向照片级可动画 Avatar 的衣物时序动力学双流自回归建模"
+    ],
+    "file": "archive/2026-12-05.json"
+  },
+  {
     "date": "2026-12-04",
     "generated_at": "2026-12-04T17:28:40+08:00",
     "picks_count": 2,
