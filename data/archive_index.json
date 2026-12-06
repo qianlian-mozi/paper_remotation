@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-06",
+    "generated_at": "2026-12-06T16:43:05+08:00",
+    "picks_count": 2,
+    "pool_count": 21,
+    "top_venues": [
+      "ECCV 2026",
+      "Pacific Graphics 2026"
+    ],
+    "top_titles": [
+      "DiGS-Avatar：基于UV空间扩散的单图可动画3D人体重建",
+      "MGAvatar：网格绑定高斯用于头部虚拟人的几何与外观建模"
+    ],
+    "file": "archive/2026-12-06.json"
+  },
+  {
     "date": "2026-12-05",
     "generated_at": "2026-12-05T16:56:57+08:00",
     "picks_count": 2,
