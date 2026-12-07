@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-07",
+    "generated_at": "2026-12-07T17:42:29+08:00",
+    "picks_count": 2,
+    "pool_count": 22,
+    "top_venues": [
+      "NeurIPS 2026"
+    ],
+    "top_titles": [
+      "HumanSkill-4D：免训练的可动画高斯Avatar时空语言查询与分割",
+      "GLARE：生成具有恰当反应的自然聆听头部数字人"
+    ],
+    "file": "archive/2026-12-07.json"
+  },
+  {
     "date": "2026-12-06",
     "generated_at": "2026-12-06T16:43:05+08:00",
     "picks_count": 2,
