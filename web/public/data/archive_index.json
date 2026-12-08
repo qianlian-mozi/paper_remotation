@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-08",
+    "generated_at": "2026-12-08T19:47:31+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [
+      "NeurIPS 2026",
+      "SIGGRAPH Asia 2026"
+    ],
+    "top_titles": [
+      "PIS：面向蒙皮权重细化的姿态插值平滑性约束",
+      "TailorRig：面向服装感知绑定的可控结构化辅助骨架生成"
+    ],
+    "file": "archive/2026-12-08.json"
+  },
+  {
     "date": "2026-12-07",
     "generated_at": "2026-12-07T17:42:29+08:00",
     "picks_count": 2,
