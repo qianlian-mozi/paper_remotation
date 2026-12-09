@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-09",
+    "generated_at": "2026-12-09T20:35:23+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [],
+    "top_titles": [
+      "GauBlend：基于一步扩散的动态高斯混合基单样本可动画头部Avatar",
+      "OrdiHand-GS：序数引导跟踪与手部精化高斯 Avatar 用于数字手语人"
+    ],
+    "file": "archive/2026-12-09.json"
+  },
+  {
     "date": "2026-12-08",
     "generated_at": "2026-12-08T19:47:31+08:00",
     "picks_count": 2,
