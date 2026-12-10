@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-10",
+    "generated_at": "2026-12-10T23:15:48+08:00",
+    "picks_count": 2,
+    "pool_count": 23,
+    "top_venues": [
+      "AAAI 2027"
+    ],
+    "top_titles": [
+      "PUG：先验引导各向异性的高表现力3D高斯人体Avatar",
+      "Ani4D：从单目视频重建可动画 4D 网格"
+    ],
+    "file": "archive/2026-12-10.json"
+  },
+  {
     "date": "2026-12-09",
     "generated_at": "2026-12-09T20:35:23+08:00",
     "picks_count": 2,
