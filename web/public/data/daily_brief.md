@@ -1,43 +1,43 @@
-# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-10）
+# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-12）
 
 - 领域：3D Animatable Avatar / 虚拟数字人
 - 筛选规则：顶会/顶刊优先 · 100% 校验具备开源代码（含部分开源）
-- 当日扫描：361 篇 → 领域命中 101 篇 → 开源合规 23 篇（顶会/顶刊 9 篇）
+- 当日扫描：417 篇 → 领域命中 102 篇 → 开源合规 24 篇（顶会/顶刊 9 篇）
 - 交互式展示页（支持闲暇探索更多论文）：https://qianlian-mozi.github.io/paper_remotation/
 
 ## 今日精选 Top 2
 
-### 1. PUG：先验引导各向异性的高表现力3D高斯人体Avatar
-> 原标题：PUG: Prior-Guided Anisotropy for Expressive 3D Gaussian Human Avatars
-- **发表/状态**：AAAI 2027 | **发布日期**：2026-12-09 | **综合分**：126.11
-- **作者**：Zhaoxin Shi, Shutong Zhou, Zhongyi Zhang, Yanpu Yu, Tianyi Wei, Weiming Zhang
-- **开源代码**：https://github.com/ZhaoxinShi-beep/PUG (★ 0)（已验证开源代码仓库（HF 关联））
-- **论文链接**：https://arxiv.org/abs/2612.14184
-- **核心摘要**：针对大关节运动下3DGS人体Avatar因光度优化将高斯中心偏移与各向异性足迹相互折中、产生姿态相关几何的问题，PUG将LBS变形场编码的局部几何先验转为脱离梯度的姿态依赖各向异性引导，并保留残差预测非运动学效应；结合局部姿态与全局表情条件及手脸高分辨率变形场，在三组多视角数据上提升保真度与感知质量，并泛化到单目视频驱动与跨姿态动画。
-  - 将LBS变形场中的局部几何转化为脱离梯度的各向异性先验，并保留残差分支建模非运动学形变
-  - 联合局部姿态与全局表情条件，在手部与面部等高关节密度区域采用更高分辨率变形场
-  - 三组多视角数据集上保真度与感知质量优于基线，驱动诊断显示非几何各向异性降低并泛化到未见姿态
-- **推荐理由**：AAAI 2027的3DGS人体Avatar工作，提出可解释的LBS先验引导各向异性并已开源，适合精读复现与驱动泛化研究。
+### 1. TokenBrush：通过Token调制的前馈式3D高斯Avatar风格化
+> 原标题：TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation
+- **发表/状态**：arXiv 预印本 | **发布日期**：2026-12-08 | **综合分**：113.95
+- **作者**：Wangze Xu, Yifan Zhan, Yifei Liu, Junfeng Lyu, Xingye Hu, Imari Sato et al.
+- **开源代码**：https://github.com/Visionary-Laboratory/TokenBrush (★ 8)（已验证开源代码仓库（HF 关联））
+- **论文链接**：https://arxiv.org/abs/2612.13194 | **项目主页**：https://visionary-laboratory.github.io/TokenBrush/
+- **核心摘要**：TokenBrush针对现有3D高斯Avatar风格迁移依赖逐场景优化、仅重贴图且难保身份的问题，提出前馈式重绘框架。它将Avatar经预训练3D Gaussian tokenizer压缩为离散内容Token，并用学习到的风格Token逐层调制解码器，单次前向生成风格化高斯，并构建两千余配对样本。在动漫、油画等四种风格上，其风格保真与身份保持优于优化/前馈基线，单风格耗时不足1秒。
+  - 提出离散内容Token与风格Token逐层调制解码器，实现单模型多风格前馈式3D高斯Avatar重绘
+  - 支持风格强度控制、风格混合与区域风格化，并可泛化到未见人物而无需逐场景优化
+  - 在四种艺术风格上风格保真和身份保持优于优化及前馈基线，单风格生成低于1秒
+- **推荐理由**：该论文聚焦3D高斯可驱动Avatar的前馈风格化，方法新颖、开源且效率突出，对数字人风格化与泛化研究具有较高精读和复现价值。
 
-### 2. Ani4D：从单目视频重建可动画 4D 网格
-> 原标题：Ani4D: Animatable 4D Mesh Reconstruction from Monocular Video
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-12-03 | **综合分**：100.25
-- **作者**：Angel Y. He, Andrea Vedaldi, Zeren Jiang
-- **开源代码**：https://github.com/7angel4/Ani4D（检测到开源代码仓库（项目主页提取））
-- **论文链接**：https://arxiv.org/abs/2612.06393 | **项目主页**：https://7angel4.github.io/ani-4d/
-- **核心摘要**：现有前馈视频到 4D 方法依赖顶点级形变，易扭曲刚性部件、拉伸几何并粘连相邻部件。Ani4D 借助大规模静态数据预训练的绑定式图像到 3D 模型提供的几何与关节先验，逐帧预测姿态几何与骨架，在运动学树上求解关节变换并施加线性混合蒙皮，输出结构一致的动画；无输入资产时由现成生成器与绑定器从首帧构建。作者还构建 agentic 流水线整理并生成 15100 段动画片段，在自建 AniBench（50 段未见骨架、四视角）与视频单目 MeshBench 上多项指标优于先前方法。
-  - 以预训练绑定式 image-to-3D 模型的几何与关节先验为基座，逐帧预测骨架并估计运动学树上的关节变换
-  - 用线性混合蒙皮替代逐顶点形变驱动，明显缓解刚性部件扭曲、几何拉伸与相邻部件粘连
-  - agentic 流水线产出 1.51 万段动画数据，在未见骨架的 AniBench 与视频单目 MeshBench 上多指标领先
-- **推荐理由**：将骨骼绑定先验引入单目视频到可动画 4D 重建，方案新颖、开源完整且直接服务 3D 数字人骨骼驱动方向，值得精读复现。
+### 2. AudioLift：基于多视角视频生成的音频驱动单图全头高斯 Avatar
+> 原标题：AudioLift: Audio-Driven Single Image to Full-Head Gaussian Avatar via Multi-view Video Generation
+- **发表/状态**：arXiv 预印本 | **发布日期**：2026-10-22 | **综合分**：95.19
+- **作者**：Zhuoyuan Jiang, Weijie Lyu, Xiaoyuan Wang, Tiancheng Shen, Ming-Hsuan Yang
+- **开源代码**：https://github.com/ZhuoyuanJiang/AudioLift (★ 6)（已验证开源代码（含部分/推理代码，HF 关联））
+- **论文链接**：https://arxiv.org/abs/2610.31747 | **项目主页**：https://zhuoyuanjiang.github.io/audiolift-page/
+- **核心摘要**：现有3D说话头像依赖3DMM/FLAME等参数化人脸模型，紧凑运动表征难以合成夸张表情并建模头饰等配件。AudioLift提出两阶段框架：先由音频驱动生成同步多视角视频作为中间表征，再以抗不一致的高斯重建从单张肖像恢复连贯全头几何，无需参数化模型或逐实例优化。实验表明其能捕捉更极端表情，提升几何完整性与360°多视角一致性。
+  - 以同步多视角视频作为音频到Avatar的中间表征，摆脱3DMM/FLAME参数化运动空间限制。
+  - 抗不一致高斯重建从单张肖像恢复全头几何，支持夸张表情与头饰等非人脸配件。
+  - 无需逐实例优化，360°视角保持强多视角一致性与更完整头部几何，便于实际部署。
+- **推荐理由**：该工作直面音频驱动3D数字人中参数化模型表达受限的核心问题，结合多视角视频生成与3DGS全头重建且已开源，具有较高精读与复现价值。
 
-## 今日开源候补精选池（共 21 篇，前 8 篇速览）
+## 今日开源候补精选池（共 22 篇，前 8 篇速览）
 
-1. **[arXiv]** AudioLift：基于多视角视频生成的音频驱动单图全头部高斯数字人 — [代码](https://github.com/ZhuoyuanJiang/AudioLift) ★6 | [原文](https://arxiv.org/abs/2610.31747)
-2. **[arXiv]** ManifoldSplat：语言引导的FLAME流形上3DGS可动画头部Avatar语义形状编辑 — [代码](https://github.com/a-canela/manifoldsplat) | [原文](https://arxiv.org/abs/2610.03599)
-3. **[arXiv]** 重访 Avatar-as-Image：高保真 SMPL(-X)+D 配准是关键 — [代码](https://github.com/pradyumnaym/graft) | [原文](https://arxiv.org/abs/2609.11722)
+1. **[arXiv]** 一套基座驱动万物：面向实时虚拟人的高斯混合形状蒸馏 — [代码](https://github.com/ramazan793/gala) | [原文](https://arxiv.org/abs/2610.02207)
+2. **[arXiv]** 重新审视 Avatar-As-Image：高保真配准是关键 — [代码](https://github.com/pradyumnaym/graft) | [原文](https://arxiv.org/abs/2609.11722)
+3. **[arXiv]** ManifoldSplat：语言引导的3D高斯头部Avatar语义形状编辑 — [代码](https://github.com/a-canela/manifoldsplat) | [原文](https://arxiv.org/abs/2610.03599)
 4. **[arXiv]** ChromaGS：文本驱动的4D高斯数字人语义编辑 — [代码](https://github.com/a-canela/chromags) | [原文](https://arxiv.org/abs/2610.03441)
-5. **[arXiv]** One Basis to Animate Them All: Gaussian Blendshape Distillation for Real-Time Avatars — [代码](https://github.com/ramazan793/gala) | [原文](https://arxiv.org/abs/2610.02207)
-6. **[arXiv]** MegaAvatar: Controllable Talking Avatar Generation — [代码](https://github.com/Jeoyal/MegaAvatar) | [原文](https://arxiv.org/abs/2609.39273)
-7. **[arXiv]** Video Diffusion Avatars: Taming Video Diffusion Models into Controllable 3D Avatars — [代码](https://github.com/SimonGiebenhain/video-diffusion-avatars) | [原文](https://arxiv.org/abs/2610.23772)
-8. **[arXiv]** Ego-Exo4D Human Meshes Dataset: 4D Human Motion Reconstruction for Ego-Exo Captures — [代码](https://github.com/Abhiram824/egoexo4d_human_meshes) | [原文](https://arxiv.org/abs/2609.30187)
+5. **[arXiv]** MegaAvatar：SMPL-X 引导的可控说话 Avatar 生成框架 — [代码](https://github.com/Jeoyal/MegaAvatar) | [原文](https://arxiv.org/abs/2609.39273)
+6. **[arXiv]** Video Diffusion Avatars: Taming Video Diffusion Models into Controllable 3D Avatars — [代码](https://github.com/SimonGiebenhain/video-diffusion-avatars) | [原文](https://arxiv.org/abs/2610.23772)
+7. **[arXiv]** Ego-Exo4D Human Meshes Dataset: 4D Human Motion Reconstruction for Ego-Exo Captures — [代码](https://github.com/Abhiram824/egoexo4d_human_meshes) | [原文](https://arxiv.org/abs/2609.30187)
+8. **[arXiv]** Talk Like You: Imitating How You Speak in Real-Time Talking Head Generation — [代码](https://github.com/BQ-Wang0511/TalkLikeYou) | [原文](https://arxiv.org/abs/2610.06658)

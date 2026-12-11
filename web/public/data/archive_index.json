@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-12",
+    "generated_at": "2026-12-12T00:18:06+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [],
+    "top_titles": [
+      "TokenBrush：通过Token调制的前馈式3D高斯Avatar风格化",
+      "AudioLift：基于多视角视频生成的音频驱动单图全头高斯 Avatar"
+    ],
+    "file": "archive/2026-12-12.json"
+  },
+  {
     "date": "2026-12-10",
     "generated_at": "2026-12-10T23:15:48+08:00",
     "picks_count": 2,
