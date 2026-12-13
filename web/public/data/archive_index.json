@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-13",
+    "generated_at": "2026-12-13T22:21:32+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [],
+    "top_titles": [
+      "一套基函数驱动所有：用于实时 Avatar 的高斯 Blendshape 蒸馏",
+      "ManifoldSplat：语言引导的3D高斯头部Avatar语义形状编辑"
+    ],
+    "file": "archive/2026-12-13.json"
+  },
+  {
     "date": "2026-12-12",
     "generated_at": "2026-12-12T23:32:33+08:00",
     "picks_count": 2,
