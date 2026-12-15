@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-16",
+    "generated_at": "2026-12-16T04:10:34+08:00",
+    "picks_count": 2,
+    "pool_count": 22,
+    "top_venues": [],
+    "top_titles": [
+      "MegaAvatar：基于SMPL-X三维引导的可控说话数字人生成",
+      "Video Diffusion Avatars：将视频扩散模型驯化为可控3D Avatar"
+    ],
+    "file": "archive/2026-12-16.json"
+  },
+  {
     "date": "2026-12-14",
     "generated_at": "2026-12-14T23:29:59+08:00",
     "picks_count": 2,

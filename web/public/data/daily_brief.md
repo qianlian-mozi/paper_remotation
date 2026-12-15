@@ -1,43 +1,43 @@
-# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-14）
+# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-16）
 
 - 领域：3D Animatable Avatar / 虚拟数字人
 - 筛选规则：顶会/顶刊优先 · 100% 校验具备开源代码（含部分开源）
-- 当日扫描：288 篇 → 领域命中 103 篇 → 开源合规 23 篇（顶会/顶刊 8 篇）
+- 当日扫描：287 篇 → 领域命中 103 篇 → 开源合规 22 篇（顶会/顶刊 7 篇）
 - 交互式展示页（支持闲暇探索更多论文）：https://qianlian-mozi.github.io/paper_remotation/
 
 ## 今日精选 Top 2
 
-### 1. 重访 Avatar-As-Image：高保真配准是唯一关键
-> 原标题：Revisiting Avatar-As-Image: High-Fidelity Registration is All You Need
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-09-10 | **综合分**：93.51
-- **作者**：Margaret Kostyrko, Yuxuan Xue, Garvita Tiwari, Gerard Pons-Moll
-- **开源代码**：https://github.com/pradyumnaym/graft（检测到开源代码仓库（项目主页提取））
-- **论文链接**：https://arxiv.org/abs/2609.11722 | **项目主页**：https://yuxuan-xue.com
-- **核心摘要**：针对穿衣人体UV表征因配准不准而质量受限的痛点，提出AvaImg多阶段优化管线，用带符号绕数约束身体位于衣物内，并以三级效率级联和由粗到细位移优化恢复细节。其在六个数据集上优于基线，纹理配准PSNR达34.48dB；UV图经冻结FLUX VAE自编码仅增0.76mm Chamfer误差，验证与图像基础模型兼容。
-  - 多阶段优化配准管线，用带符号绕数约束身体位于衣物内，三级级联提速约10倍并省约95%存储。
-  - 由粗到细位移优化恢复表面细节，实现SMPL(-X)+D与UV纹理高保真配准，PSNR达34.48dB。
-  - UV图经冻结FLUX VAE自编码仅增0.76mm Chamfer误差，验证落于自然图像分布，可借2D生成先验。
-- **推荐理由**：该论文直面3D穿衣Avatar的SMPL-X+D高保真配准核心瓶颈，方法完整、六数据集验证且开源，是数字人UV表征与生成管线的高价值精读复现对象。
+### 1. MegaAvatar：基于SMPL-X三维引导的可控说话数字人生成
+> 原标题：MegaAvatar: Controllable Talking Avatar Generation
+- **发表/状态**：arXiv 预印本 | **发布日期**：2026-09-30 | **综合分**：90.7
+- **作者**：Junyao Gao, Sibo Liu, Weidong Zhang, Cairong Zhao, Jun Zhang
+- **开源代码**：https://github.com/Jeoyal/MegaAvatar（检测到开源代码仓库（论文原文/备注））
+- **论文链接**：https://arxiv.org/abs/2609.39273
+- **核心摘要**：针对说话数字人缺乏身体姿态与头部运动全局控制的问题，MegaAvatar在Wan2.2-TI2V-5B上引入SMPL-X三维引导：将驱动序列渲染为稠密网格帧，经轻量3D卷积编码器注入潜变量令牌；并加入音频与面部交叉注意力模块实现表情控制和身份保持，另构建音频到SMPL-X预测模型支持免三维输入推理。实验显示其生成结果身体/头部运动可控、口型同步、身份一致，并支持灵活分辨率与视频长度。
+  - 引入SMPL-X稠密网格帧引导，经轻量3D卷积编码器注入Wan2.2潜变量令牌，实现身体姿态与头部运动全局控制。
+  - 增加音频与面部交叉注意力模块，实现细粒度语音同步表情控制并保持参考图像身份一致性。
+  - 构建音频到SMPL-X预测模型，使音频驱动推理无需用户三维序列，且支持灵活分辨率与视频长度。
+- **推荐理由**：面向3D可控说话数字人，融合SMPL-X三维引导与视频扩散模型，兼具身体、头部与表情控制且开源，值得精读复现。
 
-### 2. ChromaGS：文本驱动的4D高斯数字人语义编辑
-> 原标题：ChromaGS: Text-Driven Semantic Editing of 4D Gaussian Avatars
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-10-02 | **综合分**：91.55
-- **作者**：Antonio Canela, Jordi Sànchez-Riera
-- **开源代码**：https://github.com/a-canela/chromags（检测到开源代码仓库（项目主页提取））
-- **论文链接**：https://arxiv.org/abs/2610.03441 | **项目主页**：https://a-canela.github.io/chromags/
-- **核心摘要**：针对可驱动3D高斯头部Avatar难以实时按语义改色的问题，ChromaGS为每个高斯基元学习到语义区域的软分配，并将颜色解耦为区域级基色与高斯级残差；改色在渲染时即时完成，无需重训练。两阶段语言管线可把自然语言指令解析为绝对或相对目标色，并支持确定性、精确局部的语义控制。实验在多种受试者上保持外观细节一致，对区域基色的调整能自然传播到所有相关高斯基元，交互直观，同时避免生成式编辑可能带来的非预期改动。
-  - 每个高斯基元学习软语义区域分配，并将颜色解耦为区域级基色与高斯级残差，从而实现连贯的色彩传播。
-  - 渲染时直接改色，无需重训练，也无需重新优化几何；因此支持实时、语言引导的绝对或相对调整。
-  - 相比生成式编辑，本方法能够确定性、精确局部地控制，并在多受试者上忠实保持外观细节与身份特征。
-- **推荐理由**：该工作面向可驱动4D高斯数字人Avatar，在渲染时进行语义级改色，无需重训练且方法确定性，并开源代码，对虚拟数字人编辑与交互应用具有明确技术贡献和复现价值。
+### 2. Video Diffusion Avatars：将视频扩散模型驯化为可控3D Avatar
+> 原标题：Video Diffusion Avatars: Taming Video Diffusion Models into Controllable 3D Avatars
+- **发表/状态**：arXiv 预印本 | **发布日期**：2026-10-16 | **综合分**：89.07
+- **作者**：Simon Giebenhain, Tobias Kirschstein, Liam Schoneveld, Davide Davoli, Zhe Chen, Matthias Nießner
+- **开源代码**：https://github.com/SimonGiebenhain/video-diffusion-avatars（检测到开源代码仓库（项目主页提取））
+- **论文链接**：https://arxiv.org/abs/2610.23772 | **项目主页**：https://simongiebenhain.github.io/video-diffusion-avatars/
+- **核心摘要**：针对显式3D渲染难复现视频先验、3DMM表情受限的问题，本文微调视频扩散模型构建单图可驱动、多视角一致的3D Avatar。采用可学习表情空间并经解耦消除视角偏差，以代理网格渲染联合控制相机与上半身姿态，辅以相机三元组训练；单张A100训练34小时，Face LPIPS降低29%、JOD提升66%，并生成头发动态与反射折射。
+  - 微调视频扩散模型作为隐式3D Avatar先验，采用可学习表情空间突破3DMM舌部与口腔表达上限
+  - 通过解耦消除学习表情码的视角偏差，并用代理网格渲染实现表情、上半身姿态与相机视角独立控制
+  - 单张A100训练34小时即用公开数据完成，新视角重演Face LPIPS降29%、JOD升66%，多视角一致性领先
+- **推荐理由**：顶会级团队将视频扩散先验引入单图可驱动3D Avatar，兼具多视角一致性、表情/姿态/相机解耦控制与开源实现，是3D数字人方向高价值复现对象。
 
-## 今日开源候补精选池（共 21 篇，前 8 篇速览）
+## 今日开源候补精选池（共 20 篇，前 8 篇速览）
 
-1. **[arXiv]** MegaAvatar：可控说话数字人生成 — [代码](https://github.com/Jeoyal/MegaAvatar) | [原文](https://arxiv.org/abs/2609.39273)
-2. **[arXiv]** Video Diffusion Avatars：将视频扩散模型驯化为可控3D数字人 — [代码](https://github.com/SimonGiebenhain/video-diffusion-avatars) | [原文](https://arxiv.org/abs/2610.23772)
-3. **[arXiv]** Ego-Exo4D 人体网格数据集：面向第一视角与第三人称捕获的4D人体运动重建 — [代码](https://github.com/Abhiram824/egoexo4d_human_meshes) | [原文](https://arxiv.org/abs/2609.30187)
-4. **[arXiv]** Talk Like You：实时说话人头生成中模仿个人说话习惯 — [代码](https://github.com/BQ-Wang0511/TalkLikeYou) | [原文](https://arxiv.org/abs/2610.06658)
-5. **[arXiv]** 利用多模态大语言模型精炼噪声文本修饰符的文化遗产组合图像检索 — [代码](https://github.com/StevenXuf/RefinedGLAM4CIR) | [原文](https://arxiv.org/abs/2612.11049)
-6. **[NeurIPS 2026]** PIS：面向蒙皮权重细化的姿态插值平滑性 — [代码](https://github.com/Fugtemypt123/PIS) | [原文](https://arxiv.org/abs/2612.10443)
-7. **[ACM TOG]** EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure — [代码](https://github.com/kwanyun/edgar-code) ★38 | [原文](https://arxiv.org/abs/2611.07909)
-8. **[NeurIPS 2026]** InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image — [代码](https://github.com/coolho1129/InstantHand) ★14 | [原文](https://arxiv.org/abs/2611.08330)
+1. **[arXiv]** Ego-Exo4D 人体网格数据集：面向第一/第三人称同步采集的 4D 人体运动重建 — [代码](https://github.com/Abhiram824/egoexo4d_human_meshes) | [原文](https://arxiv.org/abs/2609.30187)
+2. **[arXiv]** TalkLikeYou：面向实时说话人头生成的个人说话习惯模仿 — [代码](https://github.com/BQ-Wang0511/TalkLikeYou) | [原文](https://arxiv.org/abs/2610.06658)
+3. **[arXiv]** 基于多模态大语言模型的文化遗产组合图像检索噪声文本修饰词精炼 — [代码](https://github.com/StevenXuf/RefinedGLAM4CIR) | [原文](https://arxiv.org/abs/2612.11049)
+4. **[NeurIPS 2026]** PIS：面向蒙皮权重精化的姿态插值平滑性 — [代码](https://github.com/Fugtemypt123/PIS) | [原文](https://arxiv.org/abs/2612.10443)
+5. **[ACM TOG]** EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure — [代码](https://github.com/kwanyun/edgar-code) ★38 | [原文](https://arxiv.org/abs/2611.07909)
+6. **[AAAI 2027]** PUG：先验引导的各向异性建模用于高表现力 3D 高斯人体 Avatar — [代码](https://github.com/ZhaoxinShi-beep/PUG) ★0 | [原文](https://arxiv.org/abs/2612.14184)
+7. **[NeurIPS 2026]** InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image — [代码](https://github.com/coolho1129/InstantHand) ★14 | [原文](https://arxiv.org/abs/2611.08330)
+8. **[arXiv]** TokenBrush：基于Token调制的单步前馈3D高斯Avatar风格化 — [代码](https://github.com/Visionary-Laboratory/TokenBrush) ★9 | [原文](https://arxiv.org/abs/2612.13194)
