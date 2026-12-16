@@ -1,13 +1,13 @@
 [
   {
     "date": "2026-12-16",
-    "generated_at": "2026-12-16T04:10:34+08:00",
+    "generated_at": "2026-12-16T20:14:27+08:00",
     "picks_count": 2,
     "pool_count": 22,
     "top_venues": [],
     "top_titles": [
-      "MegaAvatar：基于SMPL-X三维引导的可控说话数字人生成",
-      "Video Diffusion Avatars：将视频扩散模型驯化为可控3D Avatar"
+      "Ego-Exo4D 人体网格数据集：面向第一人称-第三人称同步采集的 4D 人体运动重建",
+      "像你一样说话：实时说话头生成中的个性化说话习惯模仿"
     ],
     "file": "archive/2026-12-16.json"
   },
