@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-17",
+    "generated_at": "2026-12-17T15:05:36+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [],
+    "top_titles": [
+      "SyDH：面向音频驱动数字人的视听语音语料库",
+      "Ego-Exo4D 人体网格数据集：面向第一人称—第三人称同步采集的 4D 人体运动重建"
+    ],
+    "file": "archive/2026-12-17.json"
+  },
+  {
     "date": "2026-12-16",
     "generated_at": "2026-12-16T20:14:27+08:00",
     "picks_count": 2,
