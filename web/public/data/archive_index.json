@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-18",
+    "generated_at": "2026-12-18T14:26:42+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [],
+    "top_titles": [
+      "从扩散到实时：一种角色无关的音频驱动说话头视频蒸馏配方，用于小型自回归Avatar",
+      "Talk Like You：实时说话头生成中的个性化说话习惯模仿"
+    ],
+    "file": "archive/2026-12-18.json"
+  },
+  {
     "date": "2026-12-17",
     "generated_at": "2026-12-17T15:05:36+08:00",
     "picks_count": 2,
