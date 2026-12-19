@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-19",
+    "generated_at": "2026-12-19T14:04:31+08:00",
+    "picks_count": 2,
+    "pool_count": 24,
+    "top_venues": [
+      "ACM TOG"
+    ],
+    "top_titles": [
+      "利用多模态大语言模型精炼含噪文本修饰词的文化遗产组合图像检索",
+      "EDGAR：基于合成失败样本的高效扩散驱动高斯Avatar精细化"
+    ],
+    "file": "archive/2026-12-19.json"
+  },
+  {
     "date": "2026-12-18",
     "generated_at": "2026-12-18T14:26:42+08:00",
     "picks_count": 2,

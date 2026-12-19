@@ -1,43 +1,43 @@
-# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-18）
+# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-19）
 
 - 领域：3D Animatable Avatar / 虚拟数字人
 - 筛选规则：顶会/顶刊优先 · 100% 校验具备开源代码（含部分开源）
-- 当日扫描：345 篇 → 领域命中 102 篇 → 开源合规 24 篇（顶会/顶刊 7 篇）
+- 当日扫描：333 篇 → 领域命中 101 篇 → 开源合规 24 篇（顶会/顶刊 7 篇）
 - 交互式展示页（支持闲暇探索更多论文）：https://qianlian-mozi.github.io/paper_remotation/
 
 ## 今日精选 Top 2
 
-### 1. 从扩散到实时：一种角色无关的音频驱动说话头视频蒸馏配方，用于小型自回归Avatar
-> 原标题：From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-12-11 | **综合分**：81.11
-- **作者**：Andrija Petrović, Miloš Milićević, Emilija Stevanović, Vasilije Todorović, Andreja Andrejić
-- **开源代码**：https://github.com/andrijaster/avatar-distill（检测到开源代码仓库（论文原文/备注））
-- **论文链接**：https://arxiv.org/abs/2612.18661
-- **核心摘要**：音频驱动视频扩散模型如InfiniteTalk可生成逼真说话头，但每输出一秒需数GPU秒，无法交互。本文提出角色无关蒸馏配方，将单角色教师渲染蒸馏为6.6M参数自回归模型，仅凭语音生成416x720全帧。方案含每秒5 latent自编码器、五帧窗口编码器、头部稳定、L1步模型自由运行训练、唇同步嘴部专家与对抗参考解码器。单GPU约13倍实时，TensorRT后每GPU支持数十并发流；六角色评测唇同步置信度超教师，面部细节达教师0.60至0.87且FID减半。
-  - 提出6.6M参数自回归蒸馏配方，无需landmark、3D模型或逐角色调优即可由语音生成全帧说话头。
-  - 采用五帧窗口自编码器、头部稳定、自由运行L1步模型、嘴部专家与对抗参考解码器提升唇同步和细节。
-  - 单GPU约13倍实时，TensorRT后支持数十并发实时流；六角色上唇同步超教师且FID减半。
-- **推荐理由**：该论文面向音频驱动实时虚拟数字人，提出角色无关的小型自回归Avatar蒸馏方案，开源代码与训练管线且实验充分，值得精读和复现。
+### 1. 利用多模态大语言模型精炼含噪文本修饰词的文化遗产组合图像检索
+> 原标题：Refining Noisy Textual Modifiers for Cultural Heritage Composed Image Retrieval with Multimodal Large Language Models
+- **发表/状态**：arXiv 预印本 | **发布日期**：2026-12-07 | **综合分**：50.54
+- **作者**：Fan Xu, Luis A. Leiva
+- **开源代码**：https://github.com/StevenXuf/RefinedGLAM4CIR（检测到开源代码仓库（论文原文/备注））
+- **论文链接**：https://arxiv.org/abs/2612.11049
+- **核心摘要**：本文针对文化遗产领域的组合图像检索数据集 EUFCC-CIR，该数据集的修正文本由固定模板生成，存在噪声且缺少视觉上下文。作者提出基于 MLLM 的精炼流程：让模型直接对比参考图与至多三张真值目标图，生成描述关键变化的短指令，并复查语言离群项，从而得到目标条件化的文本修正。随后注入模拟文本损坏，评测检索模型的鲁棒性。结果显示生成的修正词在分布内与分布外划分上均取得最佳检索性能，打字类损坏影响较小，并开源了精炼数据集与代码。
+  - 提出目标条件化的 MLLM 文本修正流程：对比参考图与真值目标、生成短指令、筛查语言离群项。
+  - 构建模拟文本损坏评测协议，系统检验检索模型在打字、拼写等噪声下的鲁棒性。
+  - 精炼修正词在分布内与分布外划分均优于原始模板文本，三次运行一致，并开源数据集与代码。
+- **推荐理由**：该论文聚焦文化遗产组合图像检索与 MLLM 文本精炼，不涉及 3D 可驱动数字人、人体表征或动画渲染，与 Avatar 方向关联很弱。
 
-### 2. Talk Like You：实时说话头生成中的个性化说话习惯模仿
-> 原标题：Talk Like You: Imitating How You Speak in Real-Time Talking Head Generation
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-10-05 | **综合分**：74.77
-- **作者**：Baiqin Wang, Zhixing Ding, Jijie Li, Jiankuo Zhao, Zhen Lei, Xiangyu Zhu
-- **开源代码**：https://github.com/BQ-Wang0511/TalkLikeYou（检测到开源代码仓库（论文原文/备注））
-- **论文链接**：https://arxiv.org/abs/2610.06658 | **项目主页**：https://bq-wang0511.github.io/TalkLikeYou/
-- **核心摘要**：现有说话头生成方法虽唇形同步与画质出色，却忽视个体化说话习惯，导致面部运动均一、难捕捉细微口型差异。本文提出 TalkLikeYou，在运动空间建模说话习惯，借助 Flow Matching 单步采样实现实时推理，并以两阶段模仿学习区分细微习惯差异，支持预设风格或参考视频驱动；同时提出 PLAD 指标评估模仿准确性与多样性。实验显示其可实时生成高质量说话头，习惯模仿效果显著优于已有方法。
-  - 在运动空间建模个体说话习惯，采用 Flow Matching 单步采样，兼顾细粒度习惯与实时推理
-  - 两阶段模仿学习区分相似习惯，支持数据集预设风格或参考视频指定目标说话习惯，泛化性强
-  - 提出 PLAD 指标将口型运动投影到代表性发音轴，量化模仿精度与多样性，实验显著优于基线
-- **推荐理由**：面向数字人个性化说话习惯的实时说话头生成，属 3D 数字人动画驱动前沿方向，单步 Flow Matching 设计轻量且已开源，值得精读复现。
+### 2. EDGAR：基于合成失败样本的高效扩散驱动高斯Avatar精细化
+> 原标题：EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure
+- **发表/状态**：ACM TOG | **发布日期**：2026-11-05 | **综合分**：146.12
+- **作者**：Kwan Yun, Minhyeok Bang, Colette Suhjung Koo, Junyong Noh
+- **开源代码**：https://github.com/kwanyun/edgar-code (★ 38)（已验证开源代码仓库（HF 关联 · Python））
+- **论文链接**：https://arxiv.org/abs/2611.07909 | **项目主页**：https://kwanyun.github.io/edgar/
+- **核心摘要**：针对单目视频或图像重建高斯头部Avatar因几何与纹理欠约束而产生模糊、拉伸及时序不稳定伪影的问题，EDGAR构建融合真实与合成退化渲染的EDGAR-SET三元组数据集，并以一步扩散骨干结合融合模块注入Sapiens自监督身份特征，配合MoE应对多样退化类型；精修后的多视角渲染作为伪目标优化单一底层高斯Avatar，最终渲染无需逐帧运行EDGAR。实验在三种重建方法、三种设置下感知与重建指标均优于原始输出和SDEdit基线，并改善跨视角一致性及大偏航角、张嘴表情鲁棒性。
+  - 提出EDGAR-SET混合三元组数据集，以真实与合成退化渲染模拟高斯Avatar失败样本。
+  - 一步扩散骨干融合Sapiens身份特征并用MoE适配多样退化类型与严重程度。
+  - 以精修多视角渲染为伪目标优化单一高斯Avatar，免逐帧推理并提升跨视角一致性。
+- **推荐理由**：ACM TOG论文，面向3D可驱动高斯头部Avatar提出数据集、扩散精修与伪目标优化方案，且代码开源，对数字人重建与渲染质量提升具有很高精读与复现价值。
 
 ## 今日开源候补精选池（共 22 篇，前 8 篇速览）
 
-1. **[arXiv]** 基于多模态大语言模型的文化遗产组合图像检索噪声文本修饰词精炼 — [代码](https://github.com/StevenXuf/RefinedGLAM4CIR) | [原文](https://arxiv.org/abs/2612.11049)
-2. **[ACM TOG]** EDGAR：通过合成失败样本实现高效扩散驱动的高斯Avatar精修 — [代码](https://github.com/kwanyun/edgar-code) ★38 | [原文](https://arxiv.org/abs/2611.07909)
-3. **[NeurIPS 2026]** PIS：面向蒙皮权重优化的姿态插值平滑性方法 — [代码](https://github.com/Fugtemypt123/PIS) | [原文](https://arxiv.org/abs/2612.10443)
-4. **[AAAI 2027]** PUG：用于富有表现力3D高斯人体Avatar的先验引导各向异性 — [代码](https://github.com/ZhaoxinShi-beep/PUG) ★0 | [原文](https://arxiv.org/abs/2612.14184)
-5. **[NeurIPS 2026]** InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image — [代码](https://github.com/coolho1129/InstantHand) ★14 | [原文](https://arxiv.org/abs/2611.08330)
-6. **[BMVC 2026]** AURA: AUdio-dRiven streaming Avatar — [代码](https://github.com/kyutai-labs/aura) ★78 | [原文](https://arxiv.org/abs/2611.26540)
-7. **[arXiv]** TokenBrush：基于Token调制的前馈式3D高斯虚拟人风格化 — [代码](https://github.com/Visionary-Laboratory/TokenBrush) ★10 | [原文](https://arxiv.org/abs/2612.13194)
-8. **[ECCV 2026]** DiGS-Avatar: Single-Image Animatable 3D Human Reconstruction via UV-Space Diffusion — [代码](https://github.com/KLMAV-CUC/DiGS-Avatar) | [原文](https://arxiv.org/abs/2608.20759)
+1. **[NeurIPS 2026]** InstantHand：从单张图像前馈式重建可驱动 3D Gaussian Splatting 手部 Avatar — [代码](https://github.com/coolho1129/InstantHand) ★14 | [原文](https://arxiv.org/abs/2611.08330)
+2. **[AAAI 2027]** PUG：先验引导的各向异性建模用于高表现力3D高斯人体Avatar — [代码](https://github.com/ZhaoxinShi-beep/PUG) ★0 | [原文](https://arxiv.org/abs/2612.14184)
+3. **[arXiv]** TokenBrush：通过Token调制实现前馈式3D高斯Avatar风格化 — [代码](https://github.com/Visionary-Laboratory/TokenBrush) ★10 | [原文](https://arxiv.org/abs/2612.13194)
+4. **[BMVC 2026]** AURA: AUdio-dRiven streaming Avatar — [代码](https://github.com/kyutai-labs/aura) ★79 | [原文](https://arxiv.org/abs/2611.26540)
+5. **[ECCV 2026]** DiGS-Avatar: Single-Image Animatable 3D Human Reconstruction via UV-Space Diffusion — [代码](https://github.com/KLMAV-CUC/DiGS-Avatar) | [原文](https://arxiv.org/abs/2608.20759)
+6. **[NeurIPS 2026]** PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement — [代码](https://github.com/Fugtemypt123/PIS) | [原文](https://arxiv.org/abs/2612.10443)
+7. **[arXiv]** SyDH：音频驱动数字人的视听语音语料库 — [代码](https://github.com/mtec-TUB/SyDH) ★2 | [原文](https://arxiv.org/abs/2612.26353)
+8. **[Pacific Graphics 2026]** MGAvatar: Mesh-Bound Gaussians for Head Avatar Geometry and Appearance Modeling — [代码](https://github.com/bnbucv/MGAvatar) | [原文](https://arxiv.org/abs/2609.12850)
