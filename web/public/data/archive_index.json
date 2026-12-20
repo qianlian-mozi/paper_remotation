@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-20",
+    "generated_at": "2026-12-20T14:01:56+08:00",
+    "picks_count": 2,
+    "pool_count": 23,
+    "top_venues": [
+      "ACM TOG",
+      "NeurIPS 2026"
+    ],
+    "top_titles": [
+      "EDGAR：基于合成失败样本的高效扩散驱动高斯数字人头像精修",
+      "InstantHand：面向单图像可驱动手部 Avatar 重建的前馈 3D Gaussian Splatting 框架"
+    ],
+    "file": "archive/2026-12-20.json"
+  },
+  {
     "date": "2026-12-19",
     "generated_at": "2026-12-19T14:04:31+08:00",
     "picks_count": 2,
