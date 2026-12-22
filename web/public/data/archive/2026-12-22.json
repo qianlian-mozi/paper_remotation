@@ -1,0 +1,1490 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T15:28:18+08:00",
+  "timezone": "Asia/Shanghai",
+  "site": {
+    "title": "AvatarPulse · 3D 数字人每日开源顶会论文",
+    "subtitle": "专注 3D Animatable Avatar / 虚拟数字人 · 顶会顶刊优先 · 严选可复现开源代码",
+    "domain_label": "3D Animatable Avatar & Digital Human",
+    "site_url": "https://qianlian-mozi.github.io/paper_remotation/"
+  },
+  "config": {
+    "daily_push_limit": 2,
+    "require_open_source": true,
+    "llm_enabled": true
+  },
+  "stats": {
+    "raw_arxiv_count": 142,
+    "raw_hf_count": 111,
+    "merged_raw_count": 253,
+    "domain_matched_count": 99,
+    "open_source_eligible_count": 22,
+    "selected_pool_count": 22,
+    "daily_picks_count": 2,
+    "more_papers_count": 20,
+    "top_venue_count": 6,
+    "lookback_days_used": 14,
+    "llm_enriched_count": 8
+  },
+  "daily_picks": [
+    {
+      "id": "2611.07909",
+      "title": "EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure",
+      "authors": [
+        "Kwan Yun",
+        "Minhyeok Bang",
+        "Colette Suhjung Koo",
+        "Junyong Noh"
+      ],
+      "published_date": "2026-11-05",
+      "abstract": "Recent advances in Gaussian splatting have enabled efficient and photorealistic head avatar reconstruction, yet monocular video-based or image-based methods still suffer from under-constrained geometry and texture, leading to artifacts such as blurring, stretching, and temporal instability. We present EDGAR (Efficient Diffusion-Driven Gaussian Avatar Refinement), a conditional diffusion framework designed to enhance the quality of Gaussian avatars by correcting artifacts while preserving identity fidelity. To train EDGAR, we construct EDGAR-SET, a hybrid triplet dataset composed of real-captured and synthetic-rendered samples, which simulates realistic Gaussian avatar failure cases by pairing degraded renderings with ground-truth and reference images. EDGAR refines degraded frames through a fusion block that injects identity features extracted by the self-supervised Sapiens model into a one-step diffusion backbone, enabling effective artifact removal without sacrificing efficiency. Our EDGAR model incorporates a Mixture-of-Experts (MoE) architecture to address diverse degradation types and severity levels. The refined multi-view renderings are subsequently used as pseudo-targets to optimize a single underlying Gaussian avatar, so that the final avatar can be rendered without applying EDGAR to every output frame. Experiments on three different Gaussian avatar reconstruction methods, each evaluated under three different settings, show improvements in both perceptual and reconstruction measures over the raw outputs and an SDEdit-style refinement baseline. In addition, cross-view evaluation demonstrates improved calibrated consistency, while tests under large yaw and open-mouth expressions verify robustness under extreme settings. These results collectively indicate a useful operating regime for recoverable appearance artifacts. The code is available at https://kwanyun.github.io/edgar/",
+      "url": "https://arxiv.org/abs/2611.07909",
+      "pdf_url": "https://arxiv.org/pdf/2611.07909.pdf",
+      "updated_date": "2026-11-05",
+      "title_zh": "EDGAR：基于合成失败样本的高效扩散驱动高斯Avatar精修",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "categories": [
+        "cs.GR",
+        "cs.CV",
+        "cs.LG",
+        "cs.MM"
+      ],
+      "comment": "Accepted to ACM Transactions on Graphics",
+      "journal_ref": "",
+      "venue": "ACM TOG",
+      "venue_tier": 1,
+      "code_url": "https://github.com/kwanyun/edgar-code",
+      "code_urls": [
+        "https://github.com/kwanyun/edgar-code"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联 · Python）",
+      "github_stars": 38,
+      "project_url": "https://kwanyun.github.io/edgar/",
+      "hf_url": "https://huggingface.co/papers/2611.07909",
+      "hf_upvotes": 17,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "3DGS / 渲染与重光照",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "head avatar",
+        "gaussian avatar",
+        "gaussian avatars",
+        "avatar reconstruction",
+        "avatar",
+        "gaussian splatting",
+        "diffusion"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 36.0,
+      "code_score": 18.0,
+      "popularity_score": 14.85,
+      "recency_score": 2.5,
+      "llm_score": 9.0,
+      "total_score": 145.85,
+      "summary_zh": "针对单目视频/图像重建高斯头部Avatar因几何纹理欠约束导致模糊、拉伸与时序不稳定，提出条件扩散框架EDGAR。构建真实与合成混合三元组数据集EDGAR-SET模拟退化，融合Sapiens自监督身份特征与单步扩散主干去伪影，并用MoE应对多样退化；精修多视角渲染作为伪目标优化单一高斯Avatar，最终无需逐帧扩散推理。实验在三种重建方法、三种设置下提升感知与重建指标，并增强跨视角一致性及大偏航/张口鲁棒性。",
+      "highlights_zh": [
+        "构建EDGAR-SET混合三元组数据集，将退化渲染与真值/参考图像配对，模拟真实高斯Avatar失败样本",
+        "在单步扩散主干中融合Sapiens自监督身份特征，并用MoE应对不同退化类型与严重程度",
+        "精修渲染作伪目标反优化单一高斯Avatar，最终免逐帧扩散；跨视角一致性与极端姿态更稳健"
+      ],
+      "open_source_detail_zh": "已开源Python代码（GitHub 38星并关联HF），项目主页提供复现资料，便于验证扩散精修与伪目标反优化流程。",
+      "llm_reason": "ACM TOG顶刊且代码开源，面向3D高斯头部Avatar的扩散精修与免逐帧部署，技术贡献明确，值得精读复现。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2611.08330",
+      "title": "InstantHand: Feed-Forward 3D Gaussian Splatting for Animatable Hand Avatar Reconstruction from a Single Image",
+      "authors": [
+        "Chanho Kim",
+        "Muhammad Salman Ali",
+        "Kyeonghwan Gwak",
+        "Muhammad Shaheryar",
+        "Incheol Park",
+        "Jeongwan On",
+        "Seungryul Baek"
+      ],
+      "published_date": "2026-11-05",
+      "abstract": "Hand avatar reconstruction typically relies on multi-view capture or per-subject optimization, limiting its scalability. We introduce InstantHand, a feed-forward framework that constructs an animatable 3D Gaussian hand avatar from a single image using off-the-shelf MANO, camera, and mask estimates, without test-time optimization. Image-averaged losses provide insufficient supervision for alpha leakage, which thickens thin finger contours. To address this issue, we propose a Soft Alpha Band regularizer that concentrates supervision on silhouette boundaries. Furthermore, colors regressed from image features can drift toward a learned prior even in observed regions. Our Reliability-gated Appearance Transfer preserves observed appearance by transferring source colors according to each Gaussian's rendering contribution, while completing unobserved regions using the learned prior conditioned on global source identity. InstantHand constructs an avatar in 2.84 seconds and renders at 161 FPS, matching per-subject-optimized baselines on InterHand2.6M and remaining competitive in zero-shot evaluation on HanCo.",
+      "url": "https://arxiv.org/abs/2611.08330",
+      "pdf_url": "https://arxiv.org/pdf/2611.08330.pdf",
+      "updated_date": "2026-11-05",
+      "title_zh": "InstantHand：基于前馈3D高斯泼溅的单图可动画手部Avatar重建",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "NeurIPS 2026. Project page: https://coolho1129.github.io/InstantHand-page/",
+      "journal_ref": "",
+      "venue": "NeurIPS 2026",
+      "venue_tier": 1,
+      "code_url": "https://github.com/coolho1129/InstantHand",
+      "code_urls": [
+        "https://github.com/coolho1129/InstantHand"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联 · Python）",
+      "github_stars": 14,
+      "project_url": "https://coolho1129.github.io/InstantHand-page/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "3DGS / 渲染与重光照",
+        "绑定 / 服装与动作驱动"
+      ],
+      "matched_keywords": [
+        "animatable 3d",
+        "hand avatar",
+        "avatar reconstruction",
+        "animatable",
+        "avatar",
+        "3d gaussian splatting",
+        "gaussian splatting"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 36.0,
+      "code_score": 18.0,
+      "popularity_score": 4.06,
+      "recency_score": 2.5,
+      "llm_score": 9.2,
+      "total_score": 135.56,
+      "summary_zh": "手部Avatar重建依赖多视角采集或逐主体优化，扩展性受限。本文提出前馈框架InstantHand，利用现成MANO、相机与掩码估计从单图构建可动画3D高斯手部Avatar，无需测试时优化。针对alpha泄漏导致细长手指轮廓变粗，提出Soft Alpha Band正则将监督集中于轮廓边界；并提出可靠性门控外观迁移，按高斯渲染贡献保留观测外观，同时以全局源身份条件补全未观测区域。构建仅2.84秒，渲染161 FPS，在InterHand2.6M上匹配逐主体优化基线，在HanCo零样本评测中具竞争力。",
+      "highlights_zh": [
+        "提出前馈单图3D高斯手部Avatar重建框架，结合MANO、相机和掩码估计，无需测试时优化",
+        "Soft Alpha Band正则聚焦轮廓边界监督，抑制alpha泄漏与细手指轮廓增厚",
+        "可靠性门控外观迁移保留观测颜色并补全未观测区域，2.84秒构建、161 FPS渲染"
+      ],
+      "open_source_detail_zh": "已开源代码仓库（https://github.com/coolho1129/InstantHand ）并附项目主页，提供完整前馈重建流程，便于复现与二次开发。",
+      "llm_reason": "NeurIPS 2026开源工作，面向单图可动画手部3D高斯Avatar，兼具前馈效率、渲染速度与零样本泛化，是数字人领域高价值精读复现论文。",
+      "llm_enriched": true
+    }
+  ],
+  "more_papers": [
+    {
+      "id": "2611.26540",
+      "title": "AURA: AUdio-dRiven streaming Avatar",
+      "authors": [
+        "Nathaniel Cohen",
+        "Nicolas Dufour",
+        "Amélie Royer",
+        "Alasdair Newson",
+        "Patrick Pérez"
+      ],
+      "published_date": "2026-11-19",
+      "abstract": "Current audio-driven video diffusion models can synthesize realistic talking-head videos but generally require dozens of diffusion denoising steps over multi-second video chunks, making them unsuitable for streaming applications such as voice assistants and virtual avatars, where low-latency and online causal generation are required properties. AURA generates video chunk by chunk with a rolling KV cache, requiring only the audio of the current chunk to start generating, rather than a multi-second audio look-ahead like bidirectional models. It comes in two sizes: AURA 1.3B streams 576p video in real time on a single GPU (20.7 fps for a 16 Hz playback rate), making it suited to interactive avatar applications, and AURA 5B streams 720p video at 9.7 fps. Our two-stage distillation pipeline first aligns the causal student with the teacher, by training it to match the teacher's trajectories with fewer diffusion steps and a chunk-wise sliding window causal attention mask, then applies Distribution Matching Distillation (DMD) with backward simulation to close the remaining quality gap. On standard talking-head benchmarks, AURA 1.3B runs 23x faster than its own bidirectional teacher and reaches a quality comparable to TalkVerse at a lower resolution, and AURA 5B matches its TalkVerse teacher at 720p while running 17x faster. To support reproducibility and further research on streaming avatar generation, we release the weights of both models along with a dataset of 30K synthetic videos and their precomputed teacher trajectories.",
+      "url": "https://arxiv.org/abs/2611.26540",
+      "pdf_url": "https://arxiv.org/pdf/2611.26540.pdf",
+      "updated_date": "2026-11-19",
+      "title_zh": "AURA：音频驱动的流式数字人视频生成",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "BMVC 2026. Project page: https://kyutai.org/aura",
+      "journal_ref": "",
+      "venue": "BMVC 2026",
+      "venue_tier": 2,
+      "code_url": "https://github.com/kyutai-labs/aura",
+      "code_urls": [
+        "https://github.com/kyutai-labs/aura"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联 · Python）",
+      "github_stars": 80,
+      "project_url": "https://kyutai.org/aura",
+      "hf_url": "https://huggingface.co/papers/2611.26540",
+      "hf_upvotes": 4,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "avatar generation",
+        "audio-driven",
+        "avatar",
+        "diffusion"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 24.0,
+      "code_score": 18.0,
+      "popularity_score": 13.13,
+      "recency_score": 3.99,
+      "llm_score": 9.2,
+      "total_score": 134.12,
+      "summary_zh": "针对音频驱动视频扩散模型需多步去噪与多秒音频前瞻、难以低延迟在线流式生成数字人的痛点，AURA 采用分块生成与滚动 KV cache 的因果扩散框架，仅依赖当前音频块即可启动，并通过两阶段蒸馏（因果学生轨迹对齐与带反向模拟的 DMD）压缩去噪步数、弥合质量差距。1.3B 模型可在单 GPU 实时流式输出 576p（16 Hz 播放下 20.7 fps），5B 模型以 9.7 fps 输出 720p，较各自双向教师加速 23×/17×，并开源权重与 30K 合成视频数据。",
+      "highlights_zh": [
+        "提出滚动 KV cache 的因果分块扩散架构，仅用当前音频块在线生成，消除多秒前瞻与离线整段依赖。",
+        "两阶段蒸馏结合分块滑动窗口因果注意力对齐与反向模拟 DMD，5B 在 720p 匹配 TalkVerse 教师质量。",
+        "1.3B 单卡实时 576p、20.7 fps，较教师快 23×；开源权重与 30K 合成视频及教师轨迹，便于复现。"
+      ],
+      "open_source_detail_zh": "代码、两个模型权重及 30K 合成视频与预计算教师轨迹均已开源，复现与二次研究价值高。",
+      "llm_reason": "BMVC 2026 流式音频驱动数字人工作，兼具因果扩散架构创新、实时推理与完整开源资源，值得精读复现。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2612.10443",
+      "title": "PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement",
+      "authors": [
+        "Shaofeng Yin",
+        "Ting Lei",
+        "Yang Liu"
+      ],
+      "published_date": "2026-12-07",
+      "abstract": "Modern automatic-rigging predictors (UniRig, Make-It-Animatable, RigNet) place a skeleton on a 3D mesh in seconds, but the resulting skinning weights can animate poorly. Linear-blend skinning (LBS) is non-linear in pose space, so noisy weights amplify into visible candy-wrapper artifacts -- the surface twisting and contracting at joint bends -- and volume collapse. ARAP-style remedies measure per-pose rigidity rather than explicitly matching cross-pose midpoints. We propose Pose-Interpolation Smoothness (PIS), a self-supervised, training-free, test-time refiner: minimize the per-vertex gap between the deformation at the SO(3) midpoint of two random poses and the linear average of the two endpoint deformations. Polar projection of the arithmetic rotation mean realizes the exact geodesic midpoint in the bounded-angle regime; gradients are needed only with respect to the weights. Because PIS only re-tunes the weights LBS already consumes, it slots into any LBS-based pipeline -- generative-3D outputs, automatic-rigging predictions, and the LBS pathways of game engines and AR/VR renderers -- without touching shaders. On Objaverse-LVIS Balanced-102 (98 valid models, 51 LVIS categories), PIS reduces fragility (edge-stretch and normal-direction variances under random poses), ARAP energy, Jacobian anisotropy, and area distortion by 35.5%, 39.3%, 19.8%, and 43.2% on average; 93.9% of models improve on all four simultaneously, Wilcoxon $p<10^{-10}$. Additional tests cover RigAnything and Make-It-Animatable initializers, direct motion preservation on 270 artist-painted rigs, and comparison with an independent SkinCells implementation. PIS changes weights only, not the skeleton or the runtime LBS operator.",
+      "url": "https://arxiv.org/abs/2612.10443",
+      "pdf_url": "https://arxiv.org/pdf/2612.10443.pdf",
+      "updated_date": "2026-12-07",
+      "title_zh": "PIS：面向蒙皮权重精化的姿态插值平滑性",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.GR",
+        "cs.CV"
+      ],
+      "comment": "32 pages, 5 figures. Accepted at NeurIPS 2026. Code: https://github.com/Fugtemypt123/PIS",
+      "journal_ref": "",
+      "venue": "NeurIPS 2026",
+      "venue_tier": 1,
+      "code_url": "https://github.com/Fugtemypt123/PIS",
+      "code_urls": [
+        "https://github.com/Fugtemypt123/PIS"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（论文原文/备注）",
+      "github_stars": null,
+      "project_url": "",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "绑定 / 服装与动作驱动"
+      ],
+      "matched_keywords": [
+        "animatable",
+        "rigging",
+        "skinning",
+        "lbs",
+        "mesh"
+      ],
+      "domain_score": 42.15,
+      "venue_score": 36.0,
+      "code_score": 16.0,
+      "popularity_score": 0.0,
+      "recency_score": 7.28,
+      "llm_score": 9.2,
+      "total_score": 124.43,
+      "summary_zh": "针对自动绑定预测的蒙皮权重在LBS姿态空间中被非线性放大，进而产生糖纸扭曲与体积塌陷的问题，提出免训练、自监督的测试时精化器PIS：在SO(3)上取两随机姿态的中点，最小化中点形变与两端点形变线性平均的逐顶点差距，并用极投影获得精确测地中点，仅优化权重。在Objaverse-LVIS Balanced-102上四项畸变指标平均降低35.5%~43.2%，93.9%模型同时改善且p<10^-10。",
+      "highlights_zh": [
+        "免训练自监督测试时精化：以SO(3)姿态测地中点与端点线性平均的形变差构建目标，仅优化蒙皮权重。",
+        "极投影精确实现有限角域测地中点，梯度只需对权重求导，可无缝嵌入任意LBS流程且不改着色器。",
+        "四项畸变指标平均降低35.5%–43.2%，93.9%模型全改善，兼容RigAnything等初始化与270套手工绑定。"
+      ],
+      "open_source_detail_zh": "已开源PIS代码仓库（github.com/Fugtemypt123/PIS），且方法为免训练测试时精化，复现门槛低、可直接接入现有LBS管线，复现价值高。",
+      "llm_reason": "NeurIPS 2026开源工作，直击可驱动3D数字人蒙皮权重质量瓶颈，无需训练即可插件式提升LBS动画质量，精读与复现价值高。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2612.14184",
+      "title": "PUG: Prior-Guided Anisotropy for Expressive 3D Gaussian Human Avatars",
+      "authors": [
+        "Zhaoxin Shi",
+        "Shutong Zhou",
+        "Zhongyi Zhang",
+        "Yanpu Yu",
+        "Tianyi Wei",
+        "Weiming Zhang"
+      ],
+      "published_date": "2026-12-09",
+      "abstract": "Creating photorealistic and animatable human avatars with 3D Gaussian Splatting remains challenging under large articulated motion, where photometric optimization can trade off Gaussian center offsets against anisotropic rendered footprints and produce pose-specific geometry. We find that the deformation field used for animation already encodes local geometric cues about how Gaussian support should rotate, contract, and remain oriented. Based on this observation, we present PUG, a prior-guided framework that converts this LBS geometry into detached guidance for pose-dependent anisotropy while retaining residual prediction for non-kinematic effects. For expressive full-body avatars, PUG further combines local pose and global expression conditioning with higher-resolution deformation fields in articulation-dense hands and face regions. Experiments on three multi-view capture datasets show that PUG improves fidelity and perceptual quality over representative baselines. Driven-pose diagnostics show reduced non-geometric anisotropy, while monocular-video-driven and cross-pose animation demonstrate generalization to unseen poses. Our code is available at https://github.com/ZhaoxinShi-beep/PUG.",
+      "url": "https://arxiv.org/abs/2612.14184",
+      "pdf_url": "https://arxiv.org/pdf/2612.14184.pdf",
+      "updated_date": "2026-12-09",
+      "title_zh": "PUG：面向富有表现力3D高斯人体Avatar的先验引导各向异性建模",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Accepted by AAAI 2027. 16 pages, 14 figures (extended version with appendix). Code: https://github.com/ZhaoxinShi-beep/PUG",
+      "journal_ref": "",
+      "venue": "AAAI 2027",
+      "venue_tier": 2,
+      "code_url": "https://github.com/ZhaoxinShi-beep/PUG",
+      "code_urls": [
+        "https://github.com/ZhaoxinShi-beep/PUG"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联）",
+      "github_stars": 1,
+      "project_url": "",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "全身可驱动 Avatar",
+        "3DGS / 渲染与重光照",
+        "绑定 / 服装与动作驱动"
+      ],
+      "matched_keywords": [
+        "animatable human",
+        "human avatar",
+        "full-body avatar",
+        "animatable",
+        "lbs",
+        "3d gaussian splatting",
+        "gaussian splatting",
+        "articulated",
+        "expression"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 24.0,
+      "code_score": 16.0,
+      "popularity_score": 1.04,
+      "recency_score": 7.78,
+      "llm_score": 9.2,
+      "total_score": 123.82,
+      "summary_zh": "针对大关节运动下3DGS人体Avatar易将高斯中心偏移与各向异性渲染足迹相互抵消、产生姿态相关几何的问题，PUG将动画形变场中的LBS几何转为姿态相关各向异性的解耦先验，并保留残差预测非运动学效应；同时结合局部姿态与全局表情条件及手脸高分辨率形变场。三个多视角数据集上保真度与感知质量优于基线，单目视频驱动与跨姿态动画泛化到未见姿态。",
+      "highlights_zh": [
+        "从LBS形变几何中提取姿态相关各向异性先验，并以解耦引导加残差预测分离运动学与非运动学效应",
+        "结合局部姿态与全局表情条件，在手部与面部密集关节区采用更高分辨率形变场提升表现力",
+        "三套多视角数据上保真度与感知质量领先，支持单目视频驱动和跨姿态动画并减少非几何各向异性"
+      ],
+      "open_source_detail_zh": "代码已开源于GitHub（ZhaoxinShi-beep/PUG），便于复现LBS引导各向异性与手脸高分辨率形变模块。",
+      "llm_reason": "AAAI 2027 3DGS可驱动人体Avatar工作，针对大姿态形变伪影有实质方法创新且已开源，值得精读与复现。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2612.13194",
+      "title": "TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation",
+      "authors": [
+        "Wangze Xu",
+        "Yifan Zhan",
+        "Yifei Liu",
+        "Junfeng Lyu",
+        "Xingye Hu",
+        "Imari Sato",
+        "Zhihang Zhong"
+      ],
+      "published_date": "2026-12-08",
+      "abstract": "As photorealistic 3D Gaussian avatars become easy to obtain, there is a growing demand to present them in diverse artistic styles for games, film and telepresence. Most existing 3D style transfer methods match the low-level features of a single style image, often through time-consuming per-scene optimization, and therefore retexture the input rather than redraw it in the style. We present TokenBrush, a feed-forward model that redraws a 3D Gaussian avatar in a chosen artistic style in a single pass. To restyle an avatar without losing its identity, it uses token modulation: a pretrained 3D Gaussian tokenizer compresses the avatar into discrete content tokens that capture the person's geometry and appearance, and a learned style token modulates every decoder level to decode them into stylized Gaussians. With this design, a single model handles all its learned styles and supports strength control, style mixing and even per-region stylization, all without retraining. To supervise such redrawing, we build a generative data engine that uses image and video editing models to turn real avatars into over two thousand paired, largely view-consistent stylized samples. Compared with recent optimization-based and feed-forward methods, TokenBrush delivers substantially higher style fidelity and better identity preservation overall on unseen people in four artistic styles such as anime and oil painting, both in experiments and in a user study, and is far faster than the optimization-based ones, at under a second per style. Project page: https://visionary-laboratory.github.io/TokenBrush",
+      "url": "https://arxiv.org/abs/2612.13194",
+      "pdf_url": "https://arxiv.org/pdf/2612.13194.pdf",
+      "updated_date": "2026-12-08",
+      "title_zh": "TokenBrush：基于Token调制的可驱动3D高斯Avatar前馈风格化",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "18 pages, including the supplementary material. Project page: https://visionary-laboratory.github.io/TokenBrush",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/Visionary-Laboratory/TokenBrush",
+      "code_urls": [
+        "https://github.com/Visionary-Laboratory/TokenBrush"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联）",
+      "github_stars": 11,
+      "project_url": "https://visionary-laboratory.github.io/TokenBrush",
+      "hf_url": "https://huggingface.co/papers/2612.13194",
+      "hf_upvotes": 6,
+      "thumbnail_url": "",
+      "subtopics": [
+        "3DGS / 渲染与重光照"
+      ],
+      "matched_keywords": [
+        "gaussian avatar",
+        "gaussian avatars",
+        "avatar"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 11.01,
+      "recency_score": 7.53,
+      "llm_score": 9.2,
+      "total_score": 111.54,
+      "summary_zh": "针对3D高斯Avatar风格迁移依赖逐场景优化且仅低层贴图难重绘的问题，提出前馈模型TokenBrush。其用预训练3DGS tokenizer将Avatar压缩为离散内容token以保留几何与外观，并用学习式风格token逐层调制解码器，单次前馈生成风格化高斯；另构建图像/视频编辑数据引擎生成两千余配对样本。统一模型支持多风格、强度控制、风格混合与区域风格化，风格保真和身份保持优于基线，单风格耗时不足1秒。",
+      "highlights_zh": [
+        "提出内容token与风格token的调制解码框架，预训练3DGS tokenizer压缩几何外观，单模型统一多种艺术风格。",
+        "一次前馈即可重绘高斯Avatar，无需逐场景优化，并支持风格强度控制、风格混合与局部区域风格化。",
+        "构建大规模配对风格化数据引擎；实验与用户研究显示身份保持和风格保真更优，单风格耗时不足1秒。"
+      ],
+      "open_source_detail_zh": "代码仓库与项目主页均已公开，便于复现前馈式3DGS Avatar风格化流程并扩展新风格与区域调控。",
+      "llm_reason": "面向可驱动3D高斯Avatar的前馈风格化，Token调制兼顾身份保持、多风格统一与亚秒级速度，且已开源，值得精读复现。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2612.26353",
+      "title": "SyDH: An Audiovisual Speech Corpus of Audio-Driven Digital Humans",
+      "authors": [
+        "Dinh Nam Pham",
+        "Alexander Wißmann",
+        "Jasmin Riegel",
+        "Tobias Reichenbach",
+        "Dorothea Kolossa"
+      ],
+      "published_date": "2026-12-16",
+      "abstract": "Virtual humans are increasingly deployed across different platforms in several domains, yet little is known about how they influence the perception of audiovisual speech. We introduce SyDH, a large-scale corpus of audio-driven digital humans designed to address this gap. Our pipeline follows industry-standard workflows for 3D character creation, using Character Creator, facial animation with NVIDIA's Audio2Face, and real-time rendering in Unity, ensuring compatibility with practical deployment scenarios. The corpus comprises 27,200 video clips (22.6+ hours) from 12 digital humans, with a subset varying lighting, expressiveness, facial symmetry, and temporal smoothing. Quality metrics confirm high fidelity, and automatic audiovisual speech recognition experiments demonstrate audiovisual benefit under noise. SyDH enables researchers to investigate how talking digital humans shape human perception and communication, informing the design of more effective and naturalistic virtual avatars across multimedia applications. The complete Unity project and the SyDH corpus are released for non-commercial use.",
+      "url": "https://arxiv.org/abs/2612.26353",
+      "pdf_url": "https://arxiv.org/pdf/2612.26353.pdf",
+      "updated_date": "2026-12-16",
+      "title_zh": "SyDH：音频驱动的数字人视听语音语料库",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.CV",
+        "cs.MM",
+        "eess.AS"
+      ],
+      "comment": "Datsaset and code available at https://github.com/mtec-TUB/SyDH",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/mtec-TUB/SyDH",
+      "code_urls": [
+        "https://github.com/mtec-TUB/SyDH"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联 · C#）",
+      "github_stars": 2,
+      "project_url": "",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "digital human",
+        "virtual human",
+        "facial animation",
+        "audio-driven"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 16.0,
+      "popularity_score": 1.65,
+      "recency_score": 9.82,
+      "llm_score": 6.2,
+      "total_score": 94.97,
+      "summary_zh": "该论文针对虚拟数字人对视听语音感知影响缺乏系统评测数据的问题，构建了大规模音频驱动数字人语料库 SyDH。流程采用 Character Creator 建模、NVIDIA Audio2Face 面部动画驱动与 Unity 实时渲染的工业标准管线，生成 12 个数字人共 27,200 段视频（22.6+ 小时），并设子集变化光照、表现力、面部对称性与时间平滑参数。质量指标验证高保真度，噪声下视听语音识别实验显示视听增益，全部工程与语料以非商用方式开源。",
+      "highlights_zh": [
+        "采用 Audio2Face 驱动加 Unity 实时渲染的工业级标准管线，保证与实际部署场景的兼容性",
+        "12 个数字人、27,200 段视频共 22.6 小时，并按光照、表现力、对称性、时间平滑做因子化子集设计",
+        "自动视听语音识别实验验证噪声下的视听增益，支撑数字人感知与沟通效果的系统研究"
+      ],
+      "open_source_detail_zh": "完整 Unity 工程与 SyDH 语料库已在 GitHub 开源（非商用许可），可直接复现数据生成管线并用于感知实验，但仓库热度较低（2 星）。",
+      "llm_reason": "属于 3D 可驱动数字人的数据集与评测基准，具备开源工业管线复现价值，但无新的驱动或渲染算法贡献，对方法创新精读价值有限。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2609.12850",
+      "title": "MGAvatar: Mesh-Bound Gaussians for Head Avatar Geometry and Appearance Modeling",
+      "authors": [
+        "Lei Shi",
+        "Sen Peng",
+        "Zhiyang Deng",
+        "Zhonggui Chen",
+        "Xiaohu Guo",
+        "Baorong Yang",
+        "Xiao Dong"
+      ],
+      "published_date": "2026-09-11",
+      "abstract": "Accurate head modeling requires a stable yet expressive geometric representation. Existing Gaussian-based head avatars commonly rely on parametric templates (e.g., FLAME) for Gaussian initialization and deformation, but these templates lack personalized priors and struggle to represent structures such as hair and clothing. To address this issue, we propose MGAvatar, a Gaussian-mesh hybrid representation that jointly models geometry and appearance through two Gaussian-mesh binding modes. Specifically, we introduce vertex-bound Gaussians and constrain their learnable parameters, enabling progressive mesh deformation to represent complex head geometry, while a pose-dependent offset module accounts for non-rigid deformations. Once geometry is stabilized, MGAvatar switches to face-bound Gaussians for appearance modeling. To improve appearance consistency across novel poses and viewpoints, we introduce a view-conditioned neural color field that alleviates artifacts caused by independently optimized Gaussian colors. In addition, we design a Gaussian offset network to predict Gaussian offset maps in the observation space, providing greater flexibility for face-bound Gaussians to capture dynamic facial textures. Extensive experiments on multi-view and monocular videos show that MGAvatar outperforms existing methods in rendering quality, producing high-fidelity head avatars with rich texture details.",
+      "url": "https://arxiv.org/abs/2609.12850",
+      "pdf_url": "https://arxiv.org/pdf/2609.12850.pdf",
+      "updated_date": "2026-09-14",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "10 pages, 7 figures. Accepted to the Journal Track of Pacific Graphics 2026. Our project page is available at is available at https://bnbucv.github.io/MGAvatar/",
+      "journal_ref": "",
+      "venue": "Pacific Graphics 2026",
+      "venue_tier": 2,
+      "code_url": "https://github.com/bnbucv/MGAvatar",
+      "code_urls": [
+        "https://github.com/bnbucv/MGAvatar"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://bnbucv.github.io/MGAvatar/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head"
+      ],
+      "matched_keywords": [
+        "head avatar",
+        "flame",
+        "avatar",
+        "mesh"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 24.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.44,
+      "llm_score": null,
+      "total_score": 94.44,
+      "summary_zh": "【Pacific Graphics 2026】聚焦「头部与 Talking Head」方向。原文核心摘要：Accurate head modeling requires a stable yet expressive geometric representation. Existing Gaussian-based head avatars commonly rely on parametric templates (e.g., FLAME) for Gaussian initialization and deformation, but these templates lack personalized priors and struggle to rep...",
+      "highlights_zh": [
+        "发表信息：Pacific Graphics 2026（重要会议/期刊（Tier-2））",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：head avatar, flame, avatar, mesh"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2611.38753",
+      "title": "GauBlend: Dynamic Gaussian Blending Bases via One-Step Diffusion for One-Shot Animatable Head Avatars",
+      "authors": [
+        "Shuling Zhao",
+        "Andrew Hung",
+        "Boyao Zhou",
+        "Dan Xu"
+      ],
+      "published_date": "2026-11-28",
+      "abstract": "One-shot animatable head avatar reconstruction aims to reconstruct a 3D head from a single image and animate it under novel motions. Although recent feed-forward methods have advanced the field with large regression-based transformers, it remains challenging to efficiently model detailed, expression-dependent appearance from a single input image. Consequently, they often produce avatars with stiff expressions and slow animation. In this work, we propose GauBlend, a one-step diffusion model that generates a canonical Gaussian avatar with a dynamic appearance blending basis, enabling efficient dynamic appearance modeling during animation. To address the ill-posed nature of one-shot reconstruction, we integrate a 3D canonical avatar representation into a 2D diffusion pipeline, directly generating, animating, and rendering it at each timestep during training. This enables effective 2D supervision while preserving 3D consistency. Furthermore, we design a dynamic Gaussian blending basis that explicitly contains the dynamic appearance variations of the input subject to enhance the canonical avatar. The basis can be efficiently blended with a driving expression code to model expression-dependent details, resulting in more natural and faster avatar animation. We further improve reconstruction fidelity through pixel-aligned Gaussian regularization and a two-stage training strategy. At inference, GauBlend generates the canonical Gaussian avatar in a single step. Extensive experiments show that GauBlend achieves state-of-the-art performance in one-shot feed-forward animatable head reconstruction and supports animation at 114 FPS.",
+      "url": "https://arxiv.org/abs/2611.38753",
+      "pdf_url": "https://arxiv.org/pdf/2611.38753.pdf",
+      "updated_date": "2026-11-28",
+      "title_zh": "",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://shaelynz.github.io/gaublend_project/",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/ShaelynZ/gaublend",
+      "code_urls": [
+        "https://github.com/ShaelynZ/gaublend"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联）",
+      "github_stars": 6,
+      "project_url": "https://shaelynz.github.io/gaublend_project/",
+      "hf_url": "https://huggingface.co/papers/2611.38753",
+      "hf_upvotes": 5,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "3DGS / 渲染与重光照",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "head avatar",
+        "gaussian avatar",
+        "avatar reconstruction",
+        "avatar animation",
+        "animatable",
+        "3d head",
+        "head reconstruction",
+        "avatar",
+        "diffusion",
+        "expression"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 9.86,
+      "recency_score": 5.39,
+      "llm_score": null,
+      "total_score": 85.25,
+      "summary_zh": "【arXiv 预印本】聚焦「头部与 Talking Head / 3DGS / 渲染与重光照」方向。原文核心摘要：One-shot animatable head avatar reconstruction aims to reconstruct a 3D head from a single image and animate it under novel motions. Although recent feed-forward methods have advanced the field with large regression-based transformers, it remains challenging to efficiently model...",
+      "highlights_zh": [
+        "论文备注：Project page: https://shaelynz.github.io/gaublend_project/",
+        "开源状态：已验证开源代码仓库（HF 关联）（★ 6）",
+        "命中领域关键词：head avatar, gaussian avatar, avatar reconstruction, avatar animation, animatable, 3d head"
+      ],
+      "open_source_detail_zh": "已验证开源代码仓库（HF 关联），当前 GitHub Stars: 6。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2612.18661",
+      "title": "From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars",
+      "authors": [
+        "Andrija Petrović",
+        "Miloš Milićević",
+        "Emilija Stevanović",
+        "Vasilije Todorović",
+        "Andreja Andrejić"
+      ],
+      "published_date": "2026-12-11",
+      "abstract": "Audio-driven video diffusion models such as InfiniteTalk produce convincing talking-head video, but they need several GPU-seconds for every second of output and cannot drive an interactive avatar. We present a recipe that distils a few hours of a teacher's renders of one character into a 6.6M-parameter autoregressive step model that generates the full 416x720 frame from speech alone, at about 13x real time on a single GPU and with dozens of concurrent real-time streams per GPU after TensorRT compilation. The recipe is identical for every character and needs no landmarks, no 3D model and no per-character tuning: an autoencoder at 5 latents per second whose encoder sees a five-frame window, head stabilisation, an L1 step model trained free-running, a mouth expert trained with lip-sync and perceptual losses that never re-enters the history, and a reference decoder trained adversarially against discriminators on frozen DINOv3 features. We evaluate on six characters (two studio presenters, two photorealistic synthetic people, a stylised CGI character and an anime character) and compare with open-source lip-sync and talking-head methods. On the four characters trained with the full recipe, lip-sync confidence exceeds the teacher's on every character, and the reference decoder raises facial detail from 0.60 to 0.87 of the teacher's while halving FID. The face-detector-based methods we compare with cannot process the anime character without manual help, whereas the recipe applies unchanged. We also trace uneven motion of the student to dropping teacher frames and encoding keyframes only, and show that a five-frame encoder window at the native 25 fps makes the mouth motion as even as the teacher's. Code and an end-to-end training pipeline accompany the paper.",
+      "url": "https://arxiv.org/abs/2612.18661",
+      "pdf_url": "https://arxiv.org/pdf/2612.18661.pdf",
+      "updated_date": "2026-12-15",
+      "title_zh": "从扩散到实时：将音频驱动说话头视频蒸馏为小型自回归Avatar的通用角色无关配方",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.GR",
+        "cs.LG"
+      ],
+      "comment": "18 pages, 14 figures, 15 tables. Code and training pipeline: https://github.com/andrijaster/avatar-distill",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/andrijaster/avatar-distill",
+      "code_urls": [
+        "https://github.com/andrijaster/avatar-distill"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（论文原文/备注）",
+      "github_stars": null,
+      "project_url": "",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "audio-driven",
+        "avatar",
+        "diffusion"
+      ],
+      "domain_score": 31.75,
+      "venue_score": 0.0,
+      "code_score": 16.0,
+      "popularity_score": 0.0,
+      "recency_score": 9.5,
+      "llm_score": 9.2,
+      "total_score": 80.25,
+      "summary_zh": "音频驱动视频扩散每秒需数GPU秒、难以交互。作者提出角色无关蒸馏配方，将单角色教师渲染蒸馏为6.6M参数自回归模型，仅凭语音生成416×720整帧。含5 latents/秒自编码器、头部稳定、free-running L1步进模型、不回灌历史口型专家及DINOv3对抗参考解码器。单GPU约13倍实时，TensorRT后支持数十路并发；六类角色口型置信度超教师，FID减半。",
+      "highlights_zh": [
+        "角色无关蒸馏：6.6M自回归步进模型仅凭语音生成416×720整帧，无需关键点、3D模型或逐角色调参",
+        "口型专家用lip-sync/感知损失且不回灌历史；DINOv3对抗参考解码器将面部细节从教师0.60提至0.87并减半FID",
+        "单GPU约13倍实时，TensorRT后每GPU支持数十路并发；六类角色口型置信度均超教师，动漫角色无需手工适配"
+      ],
+      "open_source_detail_zh": "已开源代码与端到端训练管线（https://github.com/andrijaster/avatar-distill），复现价值高，可验证角色无关蒸馏流程与实时部署。",
+      "llm_reason": "面向可交互音频驱动数字人Avatar，给出完整可复现的蒸馏配方并开源，实时性与跨角色泛化突出，值得精读复现。",
+      "llm_enriched": true
+    },
+    {
+      "id": "2611.33465",
+      "title": "OrdiHand-GS: Ordinal-Guided Tracking and Hand-Refined Gaussian Avatars for Digital Signers",
+      "authors": [
+        "Mingxuan Ma",
+        "Ronglai Zuo"
+      ],
+      "published_date": "2026-11-24",
+      "abstract": "Digital signers, also known as signing avatars, convey sign language through animated virtual humans, where visual fidelity and linguistic intelligibility hinge primarily on the hands. When one hand crosses over the other, two failure modes dominate. First, monocular expressive-human tracking suffers from ordinal depth ambiguity: either hand can satisfy the same 2D landmarks, and the baseline tracker orders wrists at chance level on 365 annotated overlapping frames from How2Sign. Second, hand appearance remains blurred in neural rendering even after geometry is corrected. We propose OrdiHand-GS to address these errors separately. Relative depth from a video depth estimator and apparent hand size vote, with confidence weighting and abstention, for a front-back relation, which enters expressive-human tracking as a hinge on median hand-surface depth. A source-conditioned residual head then refines the local positions of hand-associated UV Gaussians with the avatar backbone and renderer frozen. We instantiate the framework with GUAVA. Against matched unconstrained refinement, wrist-order accuracy rises from 32.9% to 77.3% at a cost of 0.39 pixels of reprojection error, while a random-sign placebo gives no balanced-accuracy gain. A 2x2 factorial evaluation attributes most of the interaction-rendering improvement to tracking-stage refinement, with a smaller additional benefit from the residual.",
+      "url": "https://arxiv.org/abs/2611.33465",
+      "pdf_url": "https://arxiv.org/pdf/2611.33465.pdf",
+      "updated_date": "2026-11-24",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "18 pages, 6 figures, 15 tables. Project page: https://mmxmichelle.github.io/OrdiHand-GS/",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/mmxMichelle/OrdiHand-GS",
+      "code_urls": [
+        "https://github.com/mmxMichelle/OrdiHand-GS"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "已验证开源代码仓库（HF 关联 · Python）",
+      "github_stars": 4,
+      "project_url": "https://mmxmichelle.github.io/OrdiHand-GS/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "3DGS / 渲染与重光照",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "gaussian avatar",
+        "gaussian avatars",
+        "virtual human",
+        "avatar"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 2.41,
+      "recency_score": 4.72,
+      "llm_score": null,
+      "total_score": 77.13,
+      "summary_zh": "【arXiv 预印本】聚焦「3DGS / 渲染与重光照 / 生成式数字人」方向。原文核心摘要：Digital signers, also known as signing avatars, convey sign language through animated virtual humans, where visual fidelity and linguistic intelligibility hinge primarily on the hands. When one hand crosses over the other, two failure modes dominate. First, monocular expressive-h...",
+      "highlights_zh": [
+        "论文备注：18 pages, 6 figures, 15 tables. Project page: https://mmxmichelle.github.io/Ordi",
+        "开源状态：已验证开源代码仓库（HF 关联 · Python）（★ 4）",
+        "命中领域关键词：gaussian avatar, gaussian avatars, virtual human, avatar"
+      ],
+      "open_source_detail_zh": "已验证开源代码仓库（HF 关联 · Python），当前 GitHub Stars: 4。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2610.24452",
+      "title": "HumanSkill-4D: Training-Free Language Querying of Animatable Gaussian Avatars in Space and Time",
+      "authors": [
+        "Junsu Kim",
+        "Naeun Kim",
+        "Dongyoon Han",
+        "Seungryul Baek"
+      ],
+      "published_date": "2026-10-17",
+      "abstract": "We introduce avatar referring segmentation, which selects regions of animatable Gaussian avatars from language queries. A query can also specify a pose or motion to select matching intervals. This lets users interact with avatars for local editing and motion inspection. However, making these selections with existing language Gaussian splatting methods poses two challenges: adjacent parts and garments are hard to separate and may be referred to indirectly (region ambiguity), while fine-grained motions can look alike in RGB (motion ambiguity). We address these challenges with HumanSkill-4D, a training-free framework that shares a multimodal large language model (MLLM) and geometric operators across avatars. For each avatar, a semantic memory links body-part and garment categories to persistent Gaussian regions and appearance descriptions. The MLLM uses category names and descriptions to select categories by appearance, relation, or function. To find matching intervals, it composes operators into programs that check query conditions on driving joint trajectories stored in a motion memory. These category choices and operator outputs make selections traceable, while composing or adding operators supports new motion conditions. To evaluate this task, we introduce three human-annotated benchmarks and show that HumanSkill-4D outperforms the baselines in part segmentation and 3D and 4D referring segmentation, with compact memories and only minutes of setup per avatar.",
+      "url": "https://arxiv.org/abs/2610.24452",
+      "pdf_url": "https://arxiv.org/pdf/2610.24452.pdf",
+      "updated_date": "2026-10-20",
+      "title_zh": "",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "comment": "29 pages, 14 figures, 16 tables. Project page: https://jjunsss.github.io/HumanSkill-4D/",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/aigc3d/LHM-plusplus",
+      "code_urls": [
+        "https://github.com/aigc3d/LHM-plusplus"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://jjunsss.github.io/HumanSkill-4D/",
+      "hf_url": "https://huggingface.co/papers/2610.24452",
+      "hf_upvotes": 2,
+      "thumbnail_url": "",
+      "subtopics": [
+        "3DGS / 渲染与重光照",
+        "绑定 / 服装与动作驱动"
+      ],
+      "matched_keywords": [
+        "gaussian avatar",
+        "gaussian avatars",
+        "animatable",
+        "avatar",
+        "gaussian splatting"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 5.42,
+      "recency_score": 1.47,
+      "llm_score": null,
+      "total_score": 76.89,
+      "summary_zh": "【arXiv 预印本】聚焦「3DGS / 渲染与重光照 / 绑定 / 服装与动作驱动」方向。原文核心摘要：We introduce avatar referring segmentation, which selects regions of animatable Gaussian avatars from language queries. A query can also specify a pose or motion to select matching intervals. This lets users interact with avatars for local editing and motion inspection. However,...",
+      "highlights_zh": [
+        "论文备注：29 pages, 14 figures, 16 tables. Project page: https://jjunsss.github.io/HumanSk",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：gaussian avatar, gaussian avatars, animatable, avatar, gaussian splatting"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2612.06393",
+      "title": "Ani4D: Animatable 4D Mesh Reconstruction from Monocular Video",
+      "authors": [
+        "Angel Y. He",
+        "Andrea Vedaldi",
+        "Zeren Jiang"
+      ],
+      "published_date": "2026-12-03",
+      "abstract": "Reconstructing animatable 3D assets from video is fundamental to 3D content creation. Recent feed-forward video-to-4D methods efficiently reconstruct motion through vertex-based deformation, but often distort rigid parts, stretch geometry, and fuse nearby parts. Skeletal animation offers a structured alternative, yet diverse skeleton topologies and scarce animated 3D data make learning across objects challenging. Our key insight is that rigged image-to-3D models pretrained on large-scale static data provide generalisable geometric and articulation priors useful for video-conditioned skeletal animation. Building on these priors, we introduce Ani4D, which predicts posed geometry and skeletons across frames, then recovers joint transformations on the asset's kinematic tree and applies linear blend skinning to produce structurally consistent animations. When no asset is given, an off-the-shelf generator and rigger produce one from the first frame, enabling video-only reconstruction of a rigged asset and its motion. To overcome 4D data scarcity, we develop an agentic pipeline that curates existing animations and generates and validates new motions, yielding 15,100 clips (4,400 agent-generated). On both our AniBench benchmark of 50 clips with unseen skeletons and four viewpoints each, and the existing MeshBench in the video-only setting, our method outperforms prior video-to-4D approaches across multiple metrics while better preserving part rigidity. Project page: https://7angel4.github.io/ani-4d/ .",
+      "url": "https://arxiv.org/abs/2612.06393",
+      "pdf_url": "https://arxiv.org/pdf/2612.06393.pdf",
+      "updated_date": "2026-12-03",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "24 pages, 14 figures, 13 tables. Project page: https://7angel4.github.io/ani-4d/",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/7angel4/Ani4D",
+      "code_urls": [
+        "https://github.com/7angel4/Ani4D"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://7angel4.github.io/ani-4d/",
+      "hf_url": "https://huggingface.co/papers/2612.06393",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "绑定 / 服装与动作驱动"
+      ],
+      "matched_keywords": [
+        "animatable 3d",
+        "animatable",
+        "skinning",
+        "mesh"
+      ],
+      "domain_score": 49.75,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 6.37,
+      "llm_score": null,
+      "total_score": 74.12,
+      "summary_zh": "【arXiv 预印本】聚焦「绑定 / 服装与动作驱动」方向。原文核心摘要：Reconstructing animatable 3D assets from video is fundamental to 3D content creation. Recent feed-forward video-to-4D methods efficiently reconstruct motion through vertex-based deformation, but often distort rigid parts, stretch geometry, and fuse nearby parts. Skeletal animatio...",
+      "highlights_zh": [
+        "论文备注：24 pages, 14 figures, 13 tables. Project page: https://7angel4.github.io/ani-4d/",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：animatable 3d, animatable, skinning, mesh"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2610.31747",
+      "title": "AudioLift: Audio-Driven Single Image to Full-Head Gaussian Avatar via Multi-view Video Generation",
+      "authors": [
+        "Zhuoyuan Jiang",
+        "Weijie Lyu",
+        "Xiaoyuan Wang",
+        "Tiancheng Shen",
+        "Ming-Hsuan Yang"
+      ],
+      "published_date": "2026-10-22",
+      "abstract": "Existing 3D talking avatar methods mainly rely on parametric face models including 3DMM or FLAME, whose compact motion representations limit their ability to synthesize extreme expressions and to model accessories such as headwear. We introduce AudioLift, a two-stage framework that uses generated multi-view videos as the intermediate representation for audio-driven avatar generation without parametric face models or per-instance optimization. Our framework combines a synchronized multi-view video generation stage with an inconsistency-robust Gaussian reconstruction stage to recover coherent full-head geometry from a single portrait image. Extensive experiments demonstrate that AudioLift produces 3D talking avatars capable of capturing more extreme facial expressions than existing methods, with improved geometric completeness and strong multi-view consistency across the full $360^\\circ$ viewing range.",
+      "url": "https://arxiv.org/abs/2610.31747",
+      "pdf_url": "https://arxiv.org/pdf/2610.31747.pdf",
+      "updated_date": "2026-10-22",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project page: https://zhuoyuanjiang.github.io/audiolift-page/",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/ZhuoyuanJiang/AudioLift",
+      "code_urls": [
+        "https://github.com/ZhuoyuanJiang/AudioLift"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://zhuoyuanjiang.github.io/audiolift-page/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "3DGS / 渲染与重光照",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "gaussian avatar",
+        "talking avatar",
+        "avatar generation",
+        "flame",
+        "audio-driven",
+        "avatar"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 1.57,
+      "llm_score": null,
+      "total_score": 71.57,
+      "summary_zh": "【arXiv 预印本】聚焦「头部与 Talking Head / 3DGS / 渲染与重光照」方向。原文核心摘要：Existing 3D talking avatar methods mainly rely on parametric face models including 3DMM or FLAME, whose compact motion representations limit their ability to synthesize extreme expressions and to model accessories such as headwear. We introduce AudioLift, a two-stage framework th...",
+      "highlights_zh": [
+        "论文备注：Project page: https://zhuoyuanjiang.github.io/audiolift-page/",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：gaussian avatar, talking avatar, avatar generation, flame, audio-driven, avatar"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2610.03441",
+      "title": "ChromaGS: Text-Driven Semantic Editing of 4D Gaussian Avatars",
+      "authors": [
+        "Antonio Canela",
+        "Jordi Sànchez-Riera"
+      ],
+      "published_date": "2026-10-02",
+      "abstract": "We present ChromaGS, a method for real-time, language-guided color editing of animatable 3D Gaussian head avatars. Given a trained animatable avatar, users can instantly modify the color of semantic regions through natural language, with edits applied at render time and no retraining required. Our key insight is to augment each Gaussian primitive with learned soft assignments to semantic regions and decompose colors into region-level base colors and Gaussian-level residuals. This decomposition enables coherent color transfer: modifying a region's base color propagates naturally through all associated Gaussians while preserving fine appearance details encoded in residuals. A two-stage language pipeline translates text instructions into target colors, supporting both absolute specifications and relative adjustments. Unlike generative editing methods that may introduce unintended modifications, our approach provides deterministic, precisely localized semantic control. Experiments demonstrate faithful appearance preservation and intuitive interaction across diverse subjects. Project page and code are available at: https://a-canela.github.io/chromags/",
+      "url": "https://arxiv.org/abs/2610.03441",
+      "pdf_url": "https://arxiv.org/pdf/2610.03441.pdf",
+      "updated_date": "2026-10-02",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "CGIP 2026",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/a-canela/chromags",
+      "code_urls": [
+        "https://github.com/a-canela/chromags"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://a-canela.github.io/chromags/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "3DGS / 渲染与重光照"
+      ],
+      "matched_keywords": [
+        "animatable avatar",
+        "animatable 3d",
+        "head avatar",
+        "gaussian avatar",
+        "gaussian avatars",
+        "animatable",
+        "avatar"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.81,
+      "llm_score": null,
+      "total_score": 70.81,
+      "summary_zh": "【arXiv 预印本】聚焦「头部与 Talking Head / 3DGS / 渲染与重光照」方向。原文核心摘要：We present ChromaGS, a method for real-time, language-guided color editing of animatable 3D Gaussian head avatars. Given a trained animatable avatar, users can instantly modify the color of semantic regions through natural language, with edits applied at render time and no retrai...",
+      "highlights_zh": [
+        "论文备注：CGIP 2026",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：animatable avatar, animatable 3d, head avatar, gaussian avatar, gaussian avatars, animatable"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2610.03599",
+      "title": "ManifoldSplat: Language-Guided Semantic Shape Editing of 3D Gaussian Head Avatars",
+      "authors": [
+        "Antonio Canela",
+        "Jordi Sànchez-Riera"
+      ],
+      "published_date": "2026-10-02",
+      "abstract": "High-fidelity 3D head avatars have reached near-photorealistic quality. While recent methods enable text-driven manipulation, they struggle to provide fine-grained localized control, often entangling features or lacking geometric consistency. Modifying geometry through natural language currently requires slow per-prompt optimization or compromises identity and rigging. We present ManifoldSplat, the first end-toend framework for language-guided semantic shape editing of animatable 3D Gaussian Splatting avatars reconstructed from monocular videos. By performing edits within the structured FLAME manifold rather than directly optimizing an unstructured Gaussian cloud, we strictly preserve identity and animation. We introduce DeltaRegion, a per-region disentangled Conditional Variational Autoencoder (CVAE) delivering feedforward shape deltas, alongside a refining stage to recover view-consistent details. ManifoldSplat reconstructs and edits an avatar in ~90 seconds on a consumer GPU, rendering at ~800 FPS. Extensive evaluations demonstrate our approach sets a new state-of-the-art in localized prompt alignment, geometric coherence, and identity preservation. Project page and code: https://a-canela.github.io/manifoldsplat/",
+      "url": "https://arxiv.org/abs/2610.03599",
+      "pdf_url": "https://arxiv.org/pdf/2610.03599.pdf",
+      "updated_date": "2026-10-02",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "GCPR 2026",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/a-canela/manifoldsplat",
+      "code_urls": [
+        "https://github.com/a-canela/manifoldsplat",
+        "https://huggingface.co/a-canela/DeltaRegion"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://a-canela.github.io/manifoldsplat/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "3DGS / 渲染与重光照",
+        "绑定 / 服装与动作驱动"
+      ],
+      "matched_keywords": [
+        "animatable 3d",
+        "head avatar",
+        "animatable",
+        "flame",
+        "rigging",
+        "3d head",
+        "avatar",
+        "3d gaussian splatting",
+        "gaussian splatting"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.81,
+      "llm_score": null,
+      "total_score": 70.81,
+      "summary_zh": "【arXiv 预印本】聚焦「头部与 Talking Head / 3DGS / 渲染与重光照」方向。原文核心摘要：High-fidelity 3D head avatars have reached near-photorealistic quality. While recent methods enable text-driven manipulation, they struggle to provide fine-grained localized control, often entangling features or lacking geometric consistency. Modifying geometry through natural la...",
+      "highlights_zh": [
+        "论文备注：GCPR 2026",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：animatable 3d, head avatar, animatable, flame, rigging, 3d head"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2610.02207",
+      "title": "One Basis to Animate Them All: Gaussian Blendshape Distillation for Real-Time Avatars",
+      "authors": [
+        "Ramazan Fazylov",
+        "Stamatis Lefkimmiatis",
+        "Ivan Laptev"
+      ],
+      "published_date": "2026-10-01",
+      "abstract": "3D Gaussian avatars support fast rendering, however, their real-time animation is often challenged by the costly neural inference. We address this bottleneck and show that the animation of pretrained avatar models can be closely approximated by a linear combination of identity-independent blendshapes. Building on this finding, we introduce GALA (Gaussian Animation via Linear Approximation), a distillation method that replaces per-frame heavy neural decoding with a shallow coefficient predictor and a linear blend. To improve fidelity and reduce memory requirements, we propose to construct the basis using block-local PCA under a rendering-aware metric and a memory budget. Our method learns a shallow MLP network to predict blendshape coefficients and applies to various animation architectures without retraining original models. We validate GALA by accelerating the inference of three distinct avatar models for 3D animation of facial expressions and full-bodies with clothing dynamics. Across these models, our distillation generalizes to held-out identities and reduces CPU animation cost by up to three orders of magnitude while preserving most of the rendering quality. Excellent results of our method confirm the shared linear structure of learned avatar representations and enable highly efficient and accurate animation at frame rates reaching up to 60fps on mobile devices. Project page: https://ramazan793.github.io/gala/",
+      "url": "https://arxiv.org/abs/2610.02207",
+      "pdf_url": "https://arxiv.org/pdf/2610.02207.pdf",
+      "updated_date": "2026-10-01",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.HC",
+        "cs.LG"
+      ],
+      "comment": "",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/ramazan793/gala",
+      "code_urls": [
+        "https://github.com/ramazan793/gala",
+        "https://github.com/antimatter15/splat",
+        "https://github.com/nerfstudio-project/gsplat"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://ramazan793.github.io/gala/",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "头部与 Talking Head",
+        "3DGS / 渲染与重光照"
+      ],
+      "matched_keywords": [
+        "gaussian avatar",
+        "gaussian avatars",
+        "blendshape",
+        "avatar"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.78,
+      "llm_score": null,
+      "total_score": 70.78,
+      "summary_zh": "【arXiv 预印本】聚焦「头部与 Talking Head / 3DGS / 渲染与重光照」方向。原文核心摘要：3D Gaussian avatars support fast rendering, however, their real-time animation is often challenged by the costly neural inference. We address this bottleneck and show that the animation of pretrained avatar models can be closely approximated by a linear combination of identity-in...",
+      "highlights_zh": [
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：gaussian avatar, gaussian avatars, blendshape, avatar"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2609.11722",
+      "title": "Revisiting Avatar-As-Image: High-Fidelity Registration is All You Need",
+      "authors": [
+        "Margaret Kostyrko",
+        "Yuxuan Xue",
+        "Garvita Tiwari",
+        "Gerard Pons-Moll"
+      ],
+      "published_date": "2026-09-10",
+      "abstract": "The representation of 3D clothed humans as standardized 2D UV texture and displacement maps over an underlying body model has long been studied. This compact representation is enticing as it enables pretrained image networks to process, generate, and edit 3D avatars, but is only useful if scans are accurately aligned and brought into correspondence via high-fidelity registration. This prerequisite has never been met, which we argue explains the limited quality of prior UV-based methods for clothed humans. Despite its significance, no public method produces high-fidelity SMPL(-X)+D registrations with UV texture from arbitrary clothed scans. We present AvaImg, a multi-stage optimization pipeline, to close this gap: it enforces body-inside-clothing constraint via signed winding numbers, made viable by a three-level efficiency cascade (~10x runtime reduced, ~95% storage saved), and recovers fine surface detail using coarse-to-fine displacement optimization. AvaImg outperforms all baselines in body fitting, shape estimation, and surface registration across six datasets, yielding textured registrations near-indistinguishable from scans (PSNR=34.48dB). For validation of AvaImg's Avatar-as-Image representation as imminently compatible with image foundation models, we auto-encode our UV maps via the frozen FLUX VAE. This achieves only 0.76mm added Chamfer error relative to scan and shows that the resulting maps lie within natural-image distributions, supporting the use of 2D generative priors for 3D avatar generation. Code, data, and Singularity containers will be at https://yuxuan-xue.com/avaimg.",
+      "url": "https://arxiv.org/abs/2609.11722",
+      "pdf_url": "https://arxiv.org/pdf/2609.11722.pdf",
+      "updated_date": "2026-09-10",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project Page: https://yuxuan-xue.com",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/pradyumnaym/graft",
+      "code_urls": [
+        "https://github.com/pradyumnaym/graft",
+        "https://github.com/mayuelala/LiveLight",
+        "https://github.com/yuxuansnow/GeoRelight_code",
+        "https://github.com/fanegg/Human3R",
+        "https://github.com/mayuelala/FastVMT",
+        "https://github.com/YuxuanSnow/InfiniHuman",
+        "https://github.com/YuxuanSnow/Phy-SIC",
+        "https://github.com/YuxuanSnow/Gen3Diffusion",
+        "https://github.com/YuxuanSnow/Human3Diffusion",
+        "https://github.com/YuxuanSnow/controlevents",
+        "https://github.com/wy1iu/butterfly-oft",
+        "https://github.com/YuxuanSnow/NeuralSurfaceField",
+        "https://github.com/Zeju1997/oft"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://yuxuan-xue.com",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "全身可驱动 Avatar",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "3d avatar",
+        "avatar generation",
+        "smpl",
+        "clothed human",
+        "avatar",
+        "uv map"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.39,
+      "llm_score": null,
+      "total_score": 70.39,
+      "summary_zh": "【arXiv 预印本】聚焦「全身可驱动 Avatar / 生成式数字人」方向。原文核心摘要：The representation of 3D clothed humans as standardized 2D UV texture and displacement maps over an underlying body model has long been studied. This compact representation is enticing as it enables pretrained image networks to process, generate, and edit 3D avatars, but is only...",
+      "highlights_zh": [
+        "论文备注：Project Page: https://yuxuan-xue.com",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：3d avatar, avatar generation, smpl, clothed human, avatar, uv map"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2609.39273",
+      "title": "MegaAvatar: Controllable Talking Avatar Generation",
+      "authors": [
+        "Junyao Gao",
+        "Sibo Liu",
+        "Weidong Zhang",
+        "Cairong Zhao",
+        "Jun Zhang"
+      ],
+      "published_date": "2026-09-30",
+      "abstract": "This report presents \\textbf{MegaAvatar}, a controllable talking avatar generation framework built on top of the Wan2.2-TI2V-5B model. Compared with previous talking-avatar methods that mainly rely on audio or reference-image conditioning, we introduce additional SMPL-X-derived 3D guidance, enabling global control over body pose and head motion. Specifically, we render the driving SMPL-X sequence into dense mesh frames and encode them with a lightweight 3D convolutional encoder, whose outputs are injected into the latent tokens to provide overall motion control. Furthermore, we extend Wan2.2-TI2V-5B with additional audio and face cross-attention modules to enable fine-grained expression control and preserve the input identity, respectively. In addition, we implement an audio-to-SMPL-X model to predict an SMPL-X sequence conditioned on the reference image and input audio, allowing MegaAvatar to support audio-driven inference without user-provided SMPL-X frames. Experiments show that MegaAvatar achieves high-quality talking avatar generation with controllable body and head motion, speech-synchronized facial expressions, and consistent identity preservation. MegaAvatar also supports inference with flexible resolutions and video lengths. Codes, dataset, models will be avaliable in https://github.com/Jeoyal/MegaAvatar",
+      "url": "https://arxiv.org/abs/2609.39273",
+      "pdf_url": "https://arxiv.org/pdf/2609.39273.pdf",
+      "updated_date": "2026-09-30",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "7 pages, 6 figures",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/Jeoyal/MegaAvatar",
+      "code_urls": [
+        "https://github.com/Jeoyal/MegaAvatar"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（论文原文/备注）",
+      "github_stars": null,
+      "project_url": "",
+      "hf_url": "https://huggingface.co/papers/2609.39273",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "全身可驱动 Avatar",
+        "头部与 Talking Head",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "talking avatar",
+        "avatar generation",
+        "smpl-x",
+        "smpl",
+        "audio-driven",
+        "avatar",
+        "mesh",
+        "body pose",
+        "expression"
+      ],
+      "domain_score": 52.0,
+      "venue_score": 0.0,
+      "code_score": 16.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.75,
+      "llm_score": null,
+      "total_score": 68.75,
+      "summary_zh": "【arXiv 预印本】聚焦「全身可驱动 Avatar / 头部与 Talking Head」方向。原文核心摘要：This report presents \\textbf{MegaAvatar}, a controllable talking avatar generation framework built on top of the Wan2.2-TI2V-5B model. Compared with previous talking-avatar methods that mainly rely on audio or reference-image conditioning, we introduce additional SMPL-X-derived 3...",
+      "highlights_zh": [
+        "论文备注：7 pages, 6 figures",
+        "开源状态：检测到开源代码仓库（论文原文/备注）",
+        "命中领域关键词：talking avatar, avatar generation, smpl-x, smpl, audio-driven, avatar"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（论文原文/备注）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2610.23772",
+      "title": "Video Diffusion Avatars: Taming Video Diffusion Models into Controllable 3D Avatars",
+      "authors": [
+        "Simon Giebenhain",
+        "Tobias Kirschstein",
+        "Liam Schoneveld",
+        "Davide Davoli",
+        "Zhe Chen",
+        "Matthias Nießner"
+      ],
+      "published_date": "2026-10-16",
+      "abstract": "Video diffusion models (VDMs) trained on internet-scale data encode a rich prior on appearance, motion, and physics that is difficult to replicate with explicit 3D rendering and costly 3D data capture. We introduce Video Diffusion Avatars (VDAs), a method that creates photo-realistic, multi-view consistent avatars from a single image by fine-tuning a VDM for precise control over camera viewpoint, facial expression, and upper-body pose. Departing from 3D morphable models (3DMMs), VDAs use a learned expression space that lifts the expressiveness ceiling of 3DMMs, e.g., for the tongue and mouth interior. However, learned expression codes exhibit heavy viewpoint bias, as our DISTRACT benchmark reveals. We show that this bias can be removed through disentanglement, enabling their use as driving signals for multi-view consistent avatars. Camera and upper-body pose are controlled jointly via proxy-mesh renderings, giving independent control over expression, pose, and viewpoint. A camera-triplet training strategy makes the approach efficient: our models train for 34 hours on a single A100 using only public multi-view data. VDAs outperform state-of-the-art single-image 3D avatars on novel-view reenactment, reducing face LPIPS by 29% and improving perceptual quality (JOD) by 66% on BecomingLit. A static 3DGS reconstruction probe further confirms that our generations are the most multi-view consistent. Built on a video prior, VDAs produce effects beyond the reach of explicit renderers, including physically plausible hair dynamics, shadows, reflections, and refractions.",
+      "url": "https://arxiv.org/abs/2610.23772",
+      "pdf_url": "https://arxiv.org/pdf/2610.23772.pdf",
+      "updated_date": "2026-10-16",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "comment": "Project webiste: https://simongiebenhain.github.io/video-diffusion-avatars/",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/SimonGiebenhain/video-diffusion-avatars",
+      "code_urls": [
+        "https://github.com/SimonGiebenhain/video-diffusion-avatars"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://simongiebenhain.github.io/video-diffusion-avatars/",
+      "hf_url": "https://huggingface.co/papers/2610.23772",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "3DGS / 渲染与重光照",
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "3d avatar",
+        "3dgs",
+        "mesh",
+        "diffusion",
+        "body pose",
+        "expression"
+      ],
+      "domain_score": 45.7,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 1.29,
+      "llm_score": null,
+      "total_score": 64.99,
+      "summary_zh": "【arXiv 预印本】聚焦「3DGS / 渲染与重光照 / 生成式数字人」方向。原文核心摘要：Video diffusion models (VDMs) trained on internet-scale data encode a rich prior on appearance, motion, and physics that is difficult to replicate with explicit 3D rendering and costly 3D data capture. We introduce Video Diffusion Avatars (VDAs), a method that creates photo-reali...",
+      "highlights_zh": [
+        "论文备注：Project webiste: https://simongiebenhain.github.io/video-diffusion-avatars/",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：3d avatar, 3dgs, mesh, diffusion, body pose, expression"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2609.30187",
+      "title": "Ego-Exo4D Human Meshes Dataset: 4D Human Motion Reconstruction for Ego-Exo Captures",
+      "authors": [
+        "Abhiram Maddukuri",
+        "Georgios Pavlakos"
+      ],
+      "published_date": "2026-09-24",
+      "abstract": "Ego-Exo4D is a large-scale dataset providing synchronized egocentric and multi-view exocentric video, a rich resource for skill learning and assessment, procedural activity understanding, and embodied AI. However, the dataset ships with only sparse 3D human pose annotations, and reconstructing dense human motion from its multi-view captures is nontrivial. To this end, we present Ego-Exo4D-HM, a large-scale dataset of 4D human motion reconstructions for Ego-Exo4D's captures, and release the accompanying reconstruction pipeline. The code, dataset, and documentation can be found at https://abhiram824.github.io/egoexo4d_human_meshes.",
+      "url": "https://arxiv.org/abs/2609.30187",
+      "pdf_url": "https://arxiv.org/pdf/2609.30187.pdf",
+      "updated_date": "2026-09-24",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "comment": "Project website: https://abhiram824.github.io/egoexo4d_human_meshes",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/Abhiram824/egoexo4d_human_meshes",
+      "code_urls": [
+        "https://github.com/Abhiram824/egoexo4d_human_meshes"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（项目主页提取）",
+      "github_stars": null,
+      "project_url": "https://abhiram824.github.io/egoexo4d_human_meshes",
+      "hf_url": "https://huggingface.co/papers/2609.30187",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "全身可驱动 Avatar"
+      ],
+      "matched_keywords": [
+        "4d human",
+        "3d human",
+        "human motion"
+      ],
+      "domain_score": 45.25,
+      "venue_score": 0.0,
+      "code_score": 18.0,
+      "popularity_score": 0.0,
+      "recency_score": 0.62,
+      "llm_score": null,
+      "total_score": 63.87,
+      "summary_zh": "【arXiv 预印本】聚焦「全身可驱动 Avatar」方向。原文核心摘要：Ego-Exo4D is a large-scale dataset providing synchronized egocentric and multi-view exocentric video, a rich resource for skill learning and assessment, procedural activity understanding, and embodied AI. However, the dataset ships with only sparse 3D human pose annotations, and...",
+      "highlights_zh": [
+        "论文备注：Project website: https://abhiram824.github.io/egoexo4d_human_meshes",
+        "开源状态：检测到开源代码仓库（项目主页提取）",
+        "命中领域关键词：4d human, 3d human, human motion"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（项目主页提取）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    },
+    {
+      "id": "2612.11049",
+      "title": "Refining Noisy Textual Modifiers for Cultural Heritage Composed Image Retrieval with Multimodal Large Language Models",
+      "authors": [
+        "Fan Xu",
+        "Luis A. Leiva"
+      ],
+      "published_date": "2026-12-07",
+      "abstract": "Digital Humanities (DH) researchers use cultural heritage image collections to compare objects and assemble sources for interpretation. Composed Image Retrieval supports this exploration through searching for target images based on a reference image and a textual modifier. We investigate target-conditioned modifier refinement and its sensitivity to simulated textual corruptions on the noisy EUFCC-CIR dataset, which omits visual context and expresses inappropriate transformations due to the use of a fixed modifier template. We obtain better modifiers using a state-of-the-art Multimodal Large Language Model (MLLM) that (i) directly compares the reference image and up to three ground-truth targets, (ii) generates a short instruction describing the essential change, and (iii) reviews linguistic outliers against the sampled images. Subsequently, textual corruptions are introduced to evaluate the robustness of generated modifiers. Retrieval models search targets within the image gallery under different corruption conditions. We find that generated modifiers alone achieve the strongest performance on both in-distribution and out-of-distribution test splits across three runs, indicating better alignment with the reference and target images. We further find that typing corruptions usually have a small impact on performance. Our findings identify opportunities for collection discovery in DH, showcasing the importance of textual quality to image-oriented search and the effectiveness of the MLLM-based refinement pipeline. We release our code and the refined dataset at: https://github.com/StevenXuf/RefinedGLAM4CIR.",
+      "url": "https://arxiv.org/abs/2612.11049",
+      "pdf_url": "https://arxiv.org/pdf/2612.11049.pdf",
+      "updated_date": "2026-12-07",
+      "title_zh": "",
+      "sources": [
+        "arxiv"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.CV"
+      ],
+      "comment": "",
+      "journal_ref": "",
+      "venue": "",
+      "venue_tier": 0,
+      "code_url": "https://github.com/StevenXuf/RefinedGLAM4CIR",
+      "code_urls": [
+        "https://github.com/StevenXuf/RefinedGLAM4CIR"
+      ],
+      "code_status": "verified_repo",
+      "code_note": "检测到开源代码仓库（论文原文/备注）",
+      "github_stars": null,
+      "project_url": "",
+      "hf_url": "",
+      "hf_upvotes": 0,
+      "thumbnail_url": "",
+      "subtopics": [
+        "生成式数字人"
+      ],
+      "matched_keywords": [
+        "digital human"
+      ],
+      "domain_score": 22.0,
+      "venue_score": 0.0,
+      "code_score": 16.0,
+      "popularity_score": 0.0,
+      "recency_score": 7.28,
+      "llm_score": null,
+      "total_score": 45.28,
+      "summary_zh": "【arXiv 预印本】聚焦「生成式数字人」方向。原文核心摘要：Digital Humanities (DH) researchers use cultural heritage image collections to compare objects and assemble sources for interpretation. Composed Image Retrieval supports this exploration through searching for target images based on a reference image and a textual modifier. We inv...",
+      "highlights_zh": [
+        "开源状态：检测到开源代码仓库（论文原文/备注）",
+        "命中领域关键词：digital human"
+      ],
+      "open_source_detail_zh": "检测到开源代码仓库（论文原文/备注）。",
+      "llm_reason": "",
+      "llm_enriched": false
+    }
+  ]
+}
