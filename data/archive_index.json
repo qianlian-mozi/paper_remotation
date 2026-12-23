@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-23",
+    "generated_at": "2026-12-23T15:01:21+08:00",
+    "picks_count": 2,
+    "pool_count": 20,
+    "top_venues": [
+      "NeurIPS 2026",
+      "ACM TOG"
+    ],
+    "top_titles": [
+      "PIS：面向蒙皮权重精化的姿态插值平滑性",
+      "EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure"
+    ],
+    "file": "archive/2026-12-23.json"
+  },
+  {
     "date": "2026-12-22",
     "generated_at": "2026-12-22T15:28:18+08:00",
     "picks_count": 2,
