@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-24",
+    "generated_at": "2026-12-24T15:18:24+08:00",
+    "picks_count": 2,
+    "pool_count": 18,
+    "top_venues": [],
+    "top_titles": [
+      "FlashMotion：超高速长时序3D人体运动生成",
+      "AvatarAnyone：基于 YouTube 视频的智能体驱动分层网格 Avatar 重建"
+    ],
+    "file": "archive/2026-12-24.json"
+  },
+  {
     "date": "2026-12-23",
     "generated_at": "2026-12-23T15:01:21+08:00",
     "picks_count": 2,
