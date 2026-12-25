@@ -1,43 +1,43 @@
-# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-24）
+# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-25）
 
 - 领域：3D Animatable Avatar / 虚拟数字人
 - 筛选规则：顶会/顶刊优先 · 100% 校验具备开源代码（含部分开源）
-- 当日扫描：289 篇 → 领域命中 79 篇 → 开源合规 18 篇（顶会/顶刊 4 篇）
+- 当日扫描：348 篇 → 领域命中 99 篇 → 开源合规 22 篇（顶会/顶刊 5 篇）
 - 交互式展示页（支持闲暇探索更多论文）：https://qianlian-mozi.github.io/paper_remotation/
 
 ## 今日精选 Top 2
 
-### 1. FlashMotion：超高速长时序3D人体运动生成
-> 原标题：FlashMotion: Ultra-Fast Long-Term 3D Motion Generation
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-11-10 | **综合分**：86.36
-- **作者**：Kaixing Yang, Xulong Tang, Ronghui Li, Xiangyue Zhang, Ziqiao Peng, Mingshuang Luo et al.
-- **开源代码**：https://github.com/Sun-Happy-YKX/FlashMotion-release（检测到开源代码仓库（项目主页提取））
-- **论文链接**：https://arxiv.org/abs/2611.13626 | **项目主页**：https://sun-happy-ykx.github.io/FlashMotion-Project/
-- **核心摘要**：针对紧推理预算下长时序3D人体运动生成受采样步数多和长序列开销大的瓶颈，提出FlashMotion协同框架：用融合运动学/动力学约束的3D运动空间MeanFlow实现少步生成，结合Adaptive Soft掩码保持时序连贯，并设计轻量非自回归BiMamba、条件引导状态选择与AdaIN融合增强跨模态对齐；在文本、音乐和语音驱动任务上兼顾质量与效率达SOTA。
-  - 提出3D运动空间MeanFlow建模，并引入运动学与动力学一致性约束，实现高质量少步长时序生成
-  - 设计Adaptive Soft掩码与轻量非自回归BiMamba架构，配合条件引导状态选择和AdaIN跨模态融合
-  - 统一覆盖文本到运动、音乐到舞蹈、语音到手势任务，长时序生成质量与推理效率均达SOTA
-- **推荐理由**：面向3D可驱动人体运动生成，兼顾长时序、少步高效与多模态驱动且已开源，适合数字人动画与实时交互研究精读复现。
+### 1. 近距离接触：面向富接触具身交互的去中心化多智能体策略学习
+> 原标题：Close encounters: decentralized multi-agent policy learning for contact-rich embodied interaction
+- **发表/状态**：arXiv 预印本 | **发布日期**：2026-12-22 | **综合分**：80.41
+- **作者**：Robin Courant, Vicky Kalogeiton, Iasonas Kokkinos
+- **开源代码**：https://github.com/robincourant/close-encounters (★ 0)（检测到开源代码仓库（HF 关联））
+- **论文链接**：https://arxiv.org/abs/2612.37736 | **项目主页**：https://www.lix.polytechnique.fr/vista/projects/2026_closeencounters_courant/
+- **核心摘要**：该工作针对两个虚拟人富接触协作的难题——需主动建立接触、避免相互穿透，并仅凭第一人称局部观测持续自适应，且缺乏双人交互动捕数据。作者将其建模为去中心化多智能体控制任务，提出由单人运动数据学习共享潜在动作空间，在该空间内用集中式轨迹优化生成合成交互示范，再引导在线MARL训练，由单一策略服务双方。九个任务上，两接触成功率由40%提升至82%，四接触由20%提升至69%。
+  - 共享潜在动作空间由单人运动数据学习，无需双人交互动捕数据即可支撑规划与控制
+  - 在联合潜在空间做集中式轨迹优化合成示范，再用它初始化在线RL，解决稀疏接触奖励难题
+  - 用单一策略服务两智能体并泛化到不同体型与初始姿态，四接触任务成功率近三倍提升
+- **推荐理由**：面向双虚拟数字人的富接触交互合成与去中心化策略学习，方法新颖且开源，对可驱动Avatar的交互行为生成有直接借鉴价值。
 
-### 2. AvatarAnyone：基于 YouTube 视频的智能体驱动分层网格 Avatar 重建
-> 原标题：AvatarAnyone: Agentic Reconstruction of Mesh-Based Layered Avatars from YouTube Video
-- **发表/状态**：arXiv 预印本 | **发布日期**：2026-11-23 | **综合分**：80.77
-- **作者**：Aymen Mir, Peter Wonka, Stefanos Zafeiriou, Rıza Alp Güler
-- **开源代码**：https://github.com/miraymen/avataranyone_code（检测到开源代码仓库（项目主页提取））
-- **论文链接**：https://arxiv.org/abs/2611.30777 | **项目主页**：https://miraymen.github.io/avataranyone
-- **核心摘要**：针对日常 YouTube 视频中服装类别、款式与层次差异大、固定流水线难以适配的问题，提出用 AI 智能体预测服装类别、款式与层序并分阶段定制优化，重建叠在身体网格上的分层衣物与鞋履网格 Avatar。方法支持换装渲染、布料仿真及导入 Blender/Unreal/MuJoCo，在约150个视频与四个数据集上优于现有单目可动网格重建方法。
-  - 核心技术：AI 智能体为每个人预测服装类别、款式与层次，自动选择初始化并分阶段定制网格优化流程。
-  - 表征与动画：衣物和鞋履为独立分层网格，支持换装、姿态驱动、布料仿真及与物体接触建模。
-  - 实验与效率：基于约150个 YouTube 视频和四个数据集超越现有单目可动网格方法，可直接导入 Blender、Unreal Engine 与 MuJoCo。
-- **推荐理由**：面向单目 YouTube 视频的分层网格可动 Avatar 重建，智能体定制优化与布料仿真、引擎兼容性突出且已开源，值得优先精读与复现。
+### 2. PUG：先验引导各向异性的富有表现力3D高斯人体Avatar
+> 原标题：PUG: Prior-Guided Anisotropy for Expressive 3D Gaussian Human Avatars
+- **发表/状态**：AAAI 2027 | **发布日期**：2026-12-09 | **综合分**：123.69
+- **作者**：Zhaoxin Shi, Shutong Zhou, Zhongyi Zhang, Yanpu Yu, Tianyi Wei, Weiming Zhang
+- **开源代码**：https://github.com/ZhaoxinShi-beep/PUG (★ 2)（已验证开源代码仓库（HF 关联））
+- **论文链接**：https://arxiv.org/abs/2612.14184
+- **核心摘要**：针对大关节运动下3D高斯人体Avatar易因光度量优化混淆中心偏移与各向异性渲染足迹、产生姿态相关几何的问题，PUG将变形场中的LBS几何转为detached先验，引导姿态相关各向异性并保留残差预测非运动学效应；进一步联合局部姿态与全局表情条件，在手脸关节密集区采用高分辨率变形场。三套多视角数据上保真度与感知质量优于代表性基线，驱动诊断减少非几何各向异性，并可泛化至单目视频驱动与未见姿态。
+  - 将变形场中的LBS几何转为detached先验，引导高斯姿态相关旋转、收缩与各向异性，并保留残差分支。
+  - 联合局部姿态与全局表情条件，在手脸关节密集区引入高分辨率变形场，提升表现力与细节。
+  - 三套多视角数据上保真度与感知质量优于基线，驱动诊断降低非几何各向异性，并泛化至未见姿态。
+- **推荐理由**：面向3DGS可驱动人体Avatar的核心痛点提出先验引导各向异性方案，实验充分且AAAI 2027开源，值得优先精读复现。
 
-## 今日开源候补精选池（共 16 篇，前 8 篇速览）
+## 今日开源候补精选池（共 20 篇，前 8 篇速览）
 
-1. **[arXiv]** 近距离接触：面向接触密集型具身交互的去中心化多智能体策略学习 — [代码](https://github.com/robincourant/close-encounters) ★0 | [原文](https://arxiv.org/abs/2612.37736)
-2. **[ACM TOG]** EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure — [代码](https://github.com/kwanyun/edgar-code) ★38 | [原文](https://arxiv.org/abs/2611.07909)
-3. **[NeurIPS 2026]** PIS：面向蒙皮权重精修的姿态插值平滑性约束 — [代码](https://github.com/Fugtemypt123/PIS) | [原文](https://arxiv.org/abs/2612.10443)
-4. **[BMVC 2026]** AURA: AUdio-dRiven streaming Avatar — [代码](https://github.com/kyutai-labs/aura) ★80 | [原文](https://arxiv.org/abs/2611.26540)
-5. **[arXiv]** GauBlend：基于一步扩散与动态高斯混合基的单样本可动画头部 Avatar — [代码](https://github.com/ShaelynZ/gaublend) ★6 | [原文](https://arxiv.org/abs/2611.38753)
-6. **[arXiv]** OrdiHand-GS：序数引导跟踪与手部精修高斯Avatar用于数字手语者 — [代码](https://github.com/mmxMichelle/OrdiHand-GS) ★4 | [原文](https://arxiv.org/abs/2611.33465)
-7. **[arXiv]** Ani4D：从单目视频重建可动画4D网格 — [代码](https://github.com/7angel4/Ani4D) | [原文](https://arxiv.org/abs/2612.06393)
+1. **[ACM TOG]** EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure — [代码](https://github.com/kwanyun/edgar-code) ★38 | [原文](https://arxiv.org/abs/2611.07909)
+2. **[NeurIPS 2026]** PIS：面向蒙皮权重精化的姿态插值平滑性约束 — [代码](https://github.com/Fugtemypt123/PIS) | [原文](https://arxiv.org/abs/2612.10443)
+3. **[arXiv]** TokenBrush：基于Token调制的前馈3D高斯Avatar风格化 — [代码](https://github.com/Visionary-Laboratory/TokenBrush) ★12 | [原文](https://arxiv.org/abs/2612.13194)
+4. **[BMVC 2026]** AURA: AUdio-dRiven streaming Avatar — [代码](https://github.com/kyutai-labs/aura) ★81 | [原文](https://arxiv.org/abs/2611.26540)
+5. **[arXiv]** GauBlend：基于单步扩散的动态高斯混合基实现单样本可驱动头部 Avatar — [代码](https://github.com/ShaelynZ/gaublend) ★6 | [原文](https://arxiv.org/abs/2611.38753)
+6. **[arXiv]** SyDH：面向音频驱动数字人的视听语音语料库 — [代码](https://github.com/mtec-TUB/SyDH) ★2 | [原文](https://arxiv.org/abs/2612.26353)
+7. **[arXiv]** Ani4D：从单目视频重建可动画的4D网格 — [代码](https://github.com/7angel4/Ani4D) | [原文](https://arxiv.org/abs/2612.06393)
 8. **[Pacific Graphics 2026]** MGAvatar: Mesh-Bound Gaussians for Head Avatar Geometry and Appearance Modeling — [代码](https://github.com/bnbucv/MGAvatar) | [原文](https://arxiv.org/abs/2609.12850)

@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-25",
+    "generated_at": "2026-12-25T15:33:19+08:00",
+    "picks_count": 2,
+    "pool_count": 22,
+    "top_venues": [
+      "AAAI 2027"
+    ],
+    "top_titles": [
+      "近距离接触：面向富接触具身交互的去中心化多智能体策略学习",
+      "PUG：先验引导各向异性的富有表现力3D高斯人体Avatar"
+    ],
+    "file": "archive/2026-12-25.json"
+  },
+  {
     "date": "2026-12-24",
     "generated_at": "2026-12-24T15:18:24+08:00",
     "picks_count": 2,
