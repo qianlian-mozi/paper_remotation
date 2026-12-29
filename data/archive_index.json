@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-29",
+    "generated_at": "2026-12-29T16:04:08+08:00",
+    "picks_count": 2,
+    "pool_count": 11,
+    "top_venues": [
+      "ECCV 2026"
+    ],
+    "top_titles": [
+      "PHOSA：照片级真实 3D 手语 Avatar 建模与基准",
+      "MoMoBench：面向智能体三维建模与运动生成的基准评测"
+    ],
+    "file": "archive/2026-12-29.json"
+  },
+  {
     "date": "2026-12-28",
     "generated_at": "2026-12-28T15:55:38+08:00",
     "picks_count": 2,
