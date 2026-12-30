@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-30",
+    "generated_at": "2026-12-30T15:47:36+08:00",
+    "picks_count": 2,
+    "pool_count": 22,
+    "top_venues": [
+      "ACM TOG"
+    ],
+    "top_titles": [
+      "YiMu：以多模态指令实时驱动你的Avatar",
+      "EDGAR: Efficient Diffusion-Driven Gaussian Avatar Refinement via Synthetic Failure"
+    ],
+    "file": "archive/2026-12-30.json"
+  },
+  {
     "date": "2026-12-29",
     "generated_at": "2026-12-29T16:04:08+08:00",
     "picks_count": 2,
