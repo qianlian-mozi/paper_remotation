@@ -1,14 +1,14 @@
-# AvatarPulse · 3D 数字人每日开源顶会论文简报（2026-12-31）
+# AvatarPulse · 3D 数字人每日开源顶会论文简报（2027-01-01）
 
 - 领域：3D Animatable Avatar / 虚拟数字人
 - 筛选规则：顶会/顶刊优先 · 100% 校验具备开源代码（含部分开源）
-- 当日扫描：264 篇 → 领域命中 98 篇 → 开源合规 22 篇（顶会/顶刊 5 篇）
+- 当日扫描：295 篇 → 领域命中 99 篇 → 开源合规 22 篇（顶会/顶刊 5 篇）
 - 交互式展示页（支持闲暇探索更多论文）：https://qianlian-mozi.github.io/paper_remotation/
 
 ## 今日精选 Top 2
 
 ### 1. PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement
-- **发表/状态**：NeurIPS 2026 | **发布日期**：2026-12-07 | **综合分**：99.54
+- **发表/状态**：NeurIPS 2026 | **发布日期**：2026-12-07 | **综合分**：99.37
 - **作者**：Shaofeng Yin, Ting Lei, Yang Liu
 - **开源代码**：https://github.com/Fugtemypt123/PIS（检测到开源代码仓库（论文原文/备注））
 - **论文链接**：https://arxiv.org/abs/2612.10443
@@ -18,7 +18,7 @@
   - 命中领域关键词：animatable, rigging, skinning, lbs, mesh
 
 ### 2. PUG: Prior-Guided Anisotropy for Expressive 3D Gaussian Human Avatars
-- **发表/状态**：AAAI 2027 | **发布日期**：2026-12-09 | **综合分**：99.41
+- **发表/状态**：AAAI 2027 | **发布日期**：2026-12-09 | **综合分**：99.22
 - **作者**：Zhaoxin Shi, Shutong Zhou, Zhongyi Zhang, Yanpu Yu, Tianyi Wei, Weiming Zhang
 - **开源代码**：https://github.com/ZhaoxinShi-beep/PUG (★ 2)（已验证开源代码仓库（HF 关联））
 - **论文链接**：https://arxiv.org/abs/2612.14184
@@ -29,8 +29,8 @@
 
 ## 今日开源候补精选池（共 20 篇，前 8 篇速览）
 
-1. **[arXiv]** YiMu: Direct Your Avatar in Real Time with Versatile Control — [代码](https://github.com/YiMu-VidGen/YiMu) ★119 | [原文](https://arxiv.org/abs/2612.45409)
-2. **[arXiv]** TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation — [代码](https://github.com/Visionary-Laboratory/TokenBrush) ★12 | [原文](https://arxiv.org/abs/2612.13194)
+1. **[arXiv]** YiMu: Direct Your Avatar in Real Time with Versatile Control — [代码](https://github.com/YiMu-VidGen/YiMu) ★128 | [原文](https://arxiv.org/abs/2612.45409)
+2. **[arXiv]** TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation — [代码](https://github.com/Visionary-Laboratory/TokenBrush) ★13 | [原文](https://arxiv.org/abs/2612.13194)
 3. **[arXiv]** SyDH: An Audiovisual Speech Corpus of Audio-Driven Digital Humans — [代码](https://github.com/mtec-TUB/SyDH) ★2 | [原文](https://arxiv.org/abs/2612.26353)
 4. **[arXiv]** Ani4D: Animatable 4D Mesh Reconstruction from Monocular Video — [代码](https://github.com/7angel4/Ani4D) | [原文](https://arxiv.org/abs/2612.06393)
 5. **[arXiv]** From Diffusion to Real Time: A Character-Agnostic Recipe for Distilling Audio-Driven Talking-Head Video into Small Autoregressive Avatars — [代码](https://github.com/andrijaster/avatar-distill) | [原文](https://arxiv.org/abs/2612.18661)
