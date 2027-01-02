@@ -1,5 +1,20 @@
 [
   {
+    "date": "2027-01-02",
+    "generated_at": "2027-01-02T15:38:53+08:00",
+    "picks_count": 2,
+    "pool_count": 22,
+    "top_venues": [
+      "NeurIPS 2026",
+      "AAAI 2027"
+    ],
+    "top_titles": [
+      "PIS: Pose-Interpolation Smoothness for Skinning Weight Refinement",
+      "PUG: Prior-Guided Anisotropy for Expressive 3D Gaussian Human Avatars"
+    ],
+    "file": "archive/2027-01-02.json"
+  },
+  {
     "date": "2027-01-01",
     "generated_at": "2027-01-01T15:59:52+08:00",
     "picks_count": 2,
